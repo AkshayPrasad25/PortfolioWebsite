@@ -1,0 +1,39 @@
+import type { ReactNode } from "react";
+import { Container } from "./container";
+
+type SectionProps = {
+  id: string;
+  title: string;
+  /** One sentence under the title. Optional; most sections don't need it. */
+  lead?: string;
+  children: ReactNode;
+  className?: string;
+};
+
+/**
+ * The page's one section layout: title in a left rail, content to the right
+ * on wide screens, stacked on narrow ones. A node on the gutter trace marks
+ * each section start (desktop only, decorative).
+ */
+export function Section({ id, title, lead, children, className = "" }: SectionProps) {
+  const headingId = `${id}-heading`;
+  return (
+    <section id={id} aria-labelledby={headingId} className={`relative py-24 sm:py-32 ${className}`}>
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <header className="relative lg:col-span-4">
+            <span
+              aria-hidden="true"
+              className="absolute top-[0.7rem] -left-[calc(3rem+4px)] hidden size-2 border border-signal bg-ink lg:block"
+            />
+            <h2 id={headingId} className="text-2xl font-medium tracking-[-0.02em] text-text lg:sticky lg:top-28">
+              {title}
+            </h2>
+            {lead ? <p className="mt-4 max-w-sm text-muted">{lead}</p> : null}
+          </header>
+          <div className="lg:col-span-8">{children}</div>
+        </div>
+      </Container>
+    </section>
+  );
+}
