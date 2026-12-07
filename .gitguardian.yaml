@@ -1,0 +1,8 @@
+version: 2
+
+secret:
+  ignored_matches:
+    # Public login for the FinPilot demo, which runs on synthetic data in the
+    # browser. Shown on the case study page on purpose. Not a real credential.
+    - name: FinPilot demo login (synthetic data)
+      match: finpilot-demo-2026
