@@ -24,13 +24,17 @@ export const site = {
    * Canonical origin. No domain yet: set NEXT_PUBLIC_SITE_URL on Vercel once
    * one exists. The fallback keeps metadata valid in local builds.
    */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
 } as const;
 
 export const hero = {
   headline: "I turn ideas into real, working products.",
   intro:
-    "Software Application Developer at Intel. I build software end to end, from cloud infrastructure and backend services to the screen people use, and I'm exploring what intelligent systems can add.",
+    "I build software end to end, from cloud infrastructure and backend services to the screen people use. Lately I'm exploring what intelligent systems can add.",
   /** The four stages drawn by the hero trace. A real sequence, so it's ordered. */
   stages: ["Idea", "Architecture", "Code", "Deploy"],
 } as const;

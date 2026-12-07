@@ -4,7 +4,7 @@ type Node = Project["flow"][number];
 
 const toneBorder: Record<NonNullable<Node["tone"]>, string> = {
   plain: "border-line",
-  current: "border-current",
+  current: "border-wire",
   signal: "border-signal",
 };
 
@@ -46,9 +46,9 @@ export function SystemFlow({ project }: { project: Project }) {
               {r > 0 ? (
                 <div className="relative h-10">
                   <div className="absolute inset-y-0" style={{ left: colOffset, right: colOffset }}>
-                    <div className="absolute top-0 right-0 h-1/2 w-px bg-line" />
-                    <div className="absolute top-1/2 right-0 left-0 h-px bg-line" />
-                    <div className="absolute bottom-0 left-0 h-1/2 w-px bg-line" />
+                    <div className="absolute top-0 right-0 h-1/2 w-px bg-muted/50" />
+                    <div className="absolute top-1/2 right-0 left-0 h-px bg-muted/50" />
+                    <div className="absolute bottom-0 left-0 h-1/2 w-px bg-muted/50" />
                     <div className="absolute bottom-0 left-0 size-0 -translate-x-[3.5px] border-x-4 border-t-[6px] border-x-transparent border-t-line" />
                   </div>
                 </div>
@@ -62,8 +62,8 @@ export function SystemFlow({ project }: { project: Project }) {
                     <NodeBox node={node} />
                     {i < row.length - 1 ? (
                       <>
-                        <div className="absolute top-1/2 left-full h-px bg-line" style={{ width: GAP }} />
-                        <div className="absolute top-1/2 left-full size-0 -translate-y-1/2 translate-x-[calc(2.5rem-6px)] border-y-4 border-l-[6px] border-y-transparent border-l-line" />
+                        <div className="absolute top-1/2 left-full h-px bg-muted/50" style={{ width: GAP }} />
+                        <div className="absolute top-1/2 left-full size-0 -translate-y-1/2 translate-x-[calc(2.5rem-6px)] border-y-4 border-l-[6px] border-y-transparent border-l-muted/70" />
                       </>
                     ) : null}
                   </div>
@@ -75,7 +75,7 @@ export function SystemFlow({ project }: { project: Project }) {
 
         {/* below md */}
         <div className="relative md:hidden">
-          <div className="absolute top-3 bottom-3 left-[3px] w-px bg-line" />
+          <div className="absolute top-3 bottom-3 left-[3px] w-px bg-muted/50" />
           <div className="space-y-5">
             {nodes.map((node) => (
               <div key={node.label} className="relative pl-6">

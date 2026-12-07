@@ -44,8 +44,8 @@ export function ButtonAnchor({
     <a
       href={href}
       className={`${base} ${variants[variant]} ${className}`}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...props}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}
     </a>

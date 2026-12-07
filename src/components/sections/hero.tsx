@@ -8,7 +8,7 @@ const gridMask = "radial-gradient(ellipse 85% 80% at 35% 35%, #000 25%, transpar
 
 export function Hero() {
   return (
-    <div className="relative flex min-h-[calc(100dvh-4rem)] flex-col justify-center overflow-hidden py-16 sm:py-24">
+    <div className="relative flex min-h-[calc(100dvh-4rem)] flex-col justify-center overflow-hidden py-10 sm:py-14">
       <div
         aria-hidden="true"
         className="bg-grid pointer-events-none absolute inset-0"
@@ -23,12 +23,12 @@ export function Hero() {
               {site.role} at {site.employer}
             </span>
           </span>
-          <span className="mt-8 block max-w-[14ch] text-display font-medium tracking-[-0.04em] text-text">
+          <span className="mt-6 block max-w-[14ch] text-display font-medium tracking-[-0.04em] text-text">
             {hero.headline}
           </span>
         </h1>
-        <p className="mt-8 max-w-[38rem] text-lg text-muted">{hero.intro}</p>
-        <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-4">
+        <p className="mt-6 max-w-[38rem] text-lg text-muted">{hero.intro}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-4">
           <ButtonLink href="/#work" variant="primary">
             Explore projects
           </ButtonLink>
@@ -37,7 +37,7 @@ export function Hero() {
             Contact
           </ButtonLink>
         </div>
-        <div className="mt-16 sm:mt-24">
+        <div className="mt-12 sm:mt-14">
           <IdeaTrace />
         </div>
       </Container>

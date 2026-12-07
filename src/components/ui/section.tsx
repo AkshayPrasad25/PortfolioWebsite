@@ -18,7 +18,7 @@ type SectionProps = {
 export function Section({ id, title, lead, children, className = "" }: SectionProps) {
   const headingId = `${id}-heading`;
   return (
-    <section id={id} aria-labelledby={headingId} className={`relative py-24 sm:py-32 ${className}`}>
+    <section id={id} aria-labelledby={headingId} className={`relative py-20 sm:py-24 ${className}`}>
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <header className="relative lg:col-span-4">

@@ -21,7 +21,7 @@ reads as one path. Everything else is quiet, precise and dark.
 | `raised` | #172321 | raised panels, hover fills |
 | `line` | #23332F | borders, hairlines, grid |
 | `signal` | #36E6A0 | the trace, the primary action, focus rings, section nodes. Nothing else. |
-| `current` | #48C9E8 | secondary diagram nodes, and the LLM step in FinPilot's diagram |
+| `wire` | #48C9E8 | secondary diagram nodes, and the LLM step in FinPilot's diagram |
 | `text` | #E8F0ED | main text |
 | `muted` | #91A29C | secondary text |
 
@@ -57,7 +57,7 @@ Scale (Tailwind classes): `text-xs` 13, `text-sm` 15, `text-base` 17, `text-lg`
   content in the right 8. Stacked below `lg`. All sections use it; don't make
   a new section wrapper.
 - Left-aligned everywhere. Nothing centred except inside diagram nodes.
-- Vertical rhythm: sections `py-24 sm:py-32`. Within a section, 2.5rem between
+- Vertical rhythm: sections `py-20 sm:py-24`. Within a section, 2.5rem between
   blocks, 1rem between a heading and its body.
 - Radius: 3px on buttons, 2px on tags, 4px on panels. Nothing rounder.
 - Borders over shadows. No drop shadows.

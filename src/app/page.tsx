@@ -5,10 +5,12 @@ import { Work } from "@/components/sections/work";
 import { Recognition } from "@/components/sections/recognition";
 import { Skills } from "@/components/sections/skills";
 import { Contact } from "@/components/sections/contact";
+import { PersonJsonLd } from "@/components/seo/person-jsonld";
 
 export default function HomePage() {
   return (
     <>
+      <PersonJsonLd />
       <Hero />
       <div className="relative">
         {/* The gutter trace: one hairline that every section node sits on. */}

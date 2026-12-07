@@ -3,10 +3,24 @@ import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { site } from "@/content/site";
+import { baseOpenGraph, defaultOgImage } from "@/lib/seo";
+
+const resumeTitle = `Resume of ${site.name}`;
+const resumeDescription = `Resume of ${site.name}, ${site.role} at ${site.employer}.`;
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: `Resume of ${site.name}, ${site.role} at ${site.employer}.`,
+  description: resumeDescription,
+  alternates: { canonical: site.resume.page },
+  openGraph: {
+    ...baseOpenGraph,
+    type: "profile",
+    url: site.resume.page,
+    title: resumeTitle,
+    description: resumeDescription,
+    images: [defaultOgImage],
+  },
+  twitter: { card: "summary_large_image", title: resumeTitle, description: resumeDescription },
 };
 
 function PdfLinks() {

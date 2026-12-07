@@ -10,7 +10,7 @@
   --color-raised: #172321; /* raised panels, hover fills */
   --color-line: #23332f; /* borders, hairlines, grid */
   --color-signal: #36e6a0; /* primary accent: the trace, primary action, focus */
-  --color-current: #48c9e8; /* secondary accent: diagram nodes, AI step */
+  --color-wire: #48c9e8; /* secondary accent: diagram nodes, AI step */
   --color-text: #e8f0ed; /* main text */
   --color-muted: #91a29c; /* secondary text */
 
@@ -33,7 +33,7 @@
   --text-2xl--line-height: 1.15;
   --text-3xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
   --text-3xl--line-height: 1.05;
-  --text-display: clamp(3rem, 1.4rem + 6.4vw, 6.75rem);
+  --text-display: clamp(2.75rem, 1.3rem + 5.8vw, 6rem);
   --text-display--line-height: 0.95;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);

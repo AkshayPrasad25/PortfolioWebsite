@@ -4,17 +4,38 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MotionProvider } from "@/components/layout/motion-provider";
 import { site } from "@/content/site";
+import { baseOpenGraph, siteDescription, siteTitle } from "@/lib/seo";
 import "./globals.css";
 
 const display = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
 const sans = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], display: "swap" });
 
-// SEO owner extends this (Open Graph, Twitter, JSON-LD). Keep facts in src/content.
+// Facts live in src/content; shared SEO strings in src/lib/seo.ts.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}, ${site.role}`, template: `%s | ${site.name}` },
-  description: `${site.role} at ${site.employer}. I build software end to end, from cloud infrastructure and backend services to the screen people use.`,
+  title: { default: siteTitle, template: `%s | ${site.name}` },
+  description: siteDescription,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    ...baseOpenGraph,
+    type: "profile",
+    firstName: site.name.split(" ")[0],
+    lastName: site.name.split(" ").slice(1).join(" "),
+    url: "/",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false, address: false, email: false },
 };
 
 export const viewport: Viewport = {

@@ -7,7 +7,7 @@ import { featured, finpilot, otherBuilds } from "@/content/projects";
 
 const chipTone = {
   plain: "border-line text-text/90",
-  current: "border-current text-text",
+  current: "border-wire text-text",
   signal: "border-signal text-text",
 } as const;
 

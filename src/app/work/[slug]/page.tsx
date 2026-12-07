@@ -8,6 +8,9 @@ import { Tag } from "@/components/ui/tag";
 import { CaseSection } from "@/components/work/case-section";
 import { SystemFlow } from "@/components/work/system-flow";
 import { allCaseStudies, finpilot, type FinPilotCaseStudy, type Project } from "@/content/projects";
+import { site } from "@/content/site";
+import { baseOpenGraph, firstSentence } from "@/lib/seo";
+import { ProjectJsonLd } from "@/components/seo/project-jsonld";
 
 export function generateStaticParams() {
   return allCaseStudies.map((p) => ({ slug: p.slug }));
@@ -17,7 +20,23 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = allCaseStudies.find((p) => p.slug === slug);
   if (!project) return {};
-  return { title: project.name, description: project.tagline };
+  const path = `/work/${project.slug}`;
+  const title = `${project.name}, a case study by ${site.name}`;
+  return {
+    title: project.name,
+    description: `${project.tagline} ${firstSentence(project.summary)}`,
+    alternates: { canonical: path },
+    openGraph: {
+      ...baseOpenGraph,
+      type: "article",
+      url: path,
+      title,
+      description: project.tagline,
+      authors: [site.name],
+      tags: project.stack,
+    },
+    twitter: { card: "summary_large_image", title, description: project.tagline },
+  };
 }
 
 function isFinPilot(p: Project): p is FinPilotCaseStudy {
@@ -46,6 +65,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <Container className="pt-12 pb-24">
+      <ProjectJsonLd project={project} />
       <Link
         href="/#work"
         className="inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-text"

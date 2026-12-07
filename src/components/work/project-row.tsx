@@ -7,7 +7,7 @@ export function ProjectRow({ project }: { project: Project }) {
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group -mx-3 block border-t border-line px-3 py-7 transition-colors duration-150 hover:bg-raised/40 focus-visible:outline-offset-[-2px]"
+      className="group block border-t border-line py-7 focus-visible:outline-offset-4"
     >
       <div className="grid gap-4 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
