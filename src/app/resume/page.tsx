@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
+import { ButtonAnchor } from "@/components/ui/button";
 import { site } from "@/content/site";
 import { baseOpenGraph, defaultOgImage } from "@/lib/seo";
 
@@ -50,19 +51,23 @@ function Fallback() {
 export default function ResumePage() {
   return (
     <Container className="py-16">
-      <ButtonLink href="/" variant="quiet">
-        <ArrowLeft aria-hidden="true" />
-        Back to home
-      </ButtonLink>
-      <h1 className="mt-10 font-display text-3xl font-medium tracking-[-0.02em] text-text">Resume</h1>
+      <Link
+        href="/"
+        className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-sm text-muted transition-colors duration-150 hover:text-text"
+      >
+        <ArrowLeft aria-hidden="true" className="size-4" />
+        Home
+      </Link>
+      <h1 className="mt-10 font-display text-title font-medium tracking-[-0.04em] text-text">Resume</h1>
       <p className="mt-3 text-muted">
         {site.name}, {site.role}
       </p>
       <div className="mt-8 hidden sm:block">
         <PdfLinks />
       </div>
-      <div className="mt-10 sm:hidden">
-        <Fallback />
+      <div className="mt-10 flex flex-col items-start gap-5 sm:hidden">
+        <p className="text-muted">Open the PDF to read it on your phone.</p>
+        <PdfLinks />
       </div>
       <object
         data={site.resume.file}

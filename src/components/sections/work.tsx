@@ -17,7 +17,7 @@ export function Work() {
   const extra = finpilot.stack.length - SHOWN_TAGS;
   return (
     <Section id="work" title="Selected work" lead="Independent and team projects, with what I built on each.">
-      <div className="rounded-[4px] border border-line bg-surface p-6 sm:p-8">
+      <div className="rounded-[4px] border border-line bg-surface p-5 sm:p-8">
         <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-text">{finpilot.name}</h3>
         <p className="mt-2 text-lg text-text">{finpilot.tagline}</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-muted">
@@ -26,7 +26,7 @@ export function Work() {
         </div>
         <p className="mt-5 max-w-[60ch] text-muted">{finpilot.summary}</p>
 
-        <ol aria-label="FinPilot pipeline" className="mt-6 flex flex-wrap items-center gap-y-2">
+        <ol aria-label="FinPilot pipeline" className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-0">
           {finpilot.flow.map((step, i) => (
             <li key={step.label} className="flex items-center">
               <span
@@ -35,7 +35,7 @@ export function Work() {
                 {step.label}
               </span>
               {i < finpilot.flow.length - 1 ? (
-                <span aria-hidden="true" className="h-px w-3 bg-line" />
+                <span aria-hidden="true" className="hidden h-px w-3 bg-line sm:block" />
               ) : null}
             </li>
           ))}

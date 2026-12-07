@@ -8,19 +8,19 @@ export function SiteFooter() {
         <p>
           {site.name}, {site.location}
         </p>
-        <ul className="flex gap-6">
+        <ul className="-my-3 flex gap-6 sm:my-0">
           <li>
-            <a className="hover:text-text" href={`mailto:${site.email}`}>
+            <a className="inline-block py-3 hover:text-text sm:py-1" href={`mailto:${site.email}`}>
               Email
             </a>
           </li>
           <li>
-            <a className="hover:text-text" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+            <a className="inline-block py-3 hover:text-text sm:py-1" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
           </li>
           <li>
-            <a className="hover:text-text" href={site.links.github} target="_blank" rel="noopener noreferrer">
+            <a className="inline-block py-3 hover:text-text sm:py-1" href={site.links.github} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
           </li>

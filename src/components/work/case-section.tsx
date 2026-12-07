@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="border-t border-line pt-10 first:border-t-0 first:pt-0">
-      <h2 id={`${id}-heading`} className="text-2xl font-medium tracking-[-0.02em] text-text">
+      <h2 id={`${id}-heading`} className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-text">
         {title}
       </h2>
       <div className="mt-5">{children}</div>

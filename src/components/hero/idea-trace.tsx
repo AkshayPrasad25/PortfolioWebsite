@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { hero } from "@/content/site";
 
 /** Short captions under each stage. They only name skills listed in content/skills.ts. */
@@ -75,20 +75,20 @@ function Node({ x, y, delay, reduce }: { x: number; y: number; delay: number; re
   const t = reduce ? { duration: 0 } : { delay, duration: NODE_FADE, ease: EASE };
   return (
     <g>
-      <rect x={x - 8} y={y - 8} width={16} height={16} fill="#080b0d" stroke="#23332f" strokeWidth={1.5} />
-      <motion.rect
+      <rect x={x - 8} y={y - 8} width={16} height={16} fill="var(--color-ink)" stroke="var(--color-line)" strokeWidth={1.5} />
+      <m.rect
         x={x - 8}
         y={y - 8}
         width={16}
         height={16}
-        fill="#36e6a0"
-        stroke="#36e6a0"
+        fill="var(--color-signal)"
+        stroke="var(--color-signal)"
         strokeWidth={1.5}
         initial={{ opacity: reduce ? 1 : 0 }}
         animate={{ opacity: 1 }}
         transition={t}
       />
-      <rect x={x - 3} y={y - 3} width={6} height={6} fill="#080b0d" />
+      <rect x={x - 3} y={y - 3} width={6} height={6} fill="var(--color-ink)" />
     </g>
   );
 }
@@ -106,15 +106,15 @@ export function IdeaTrace() {
         <svg viewBox="0 0 1000 120" className="block h-auto w-full overflow-visible" fill="none">
           {stubs.map((s) => (
             <g key={s.d}>
-              <path d={s.d} stroke="#23332f" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-              <circle cx={s.via[0]} cy={s.via[1]} r={3} fill="#080b0d" stroke="#23332f" strokeWidth={1.5} />
+              <path d={s.d} stroke="var(--color-line)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+              <circle cx={s.via[0]} cy={s.via[1]} r={3} fill="var(--color-ink)" stroke="var(--color-line)" strokeWidth={1.5} />
             </g>
           ))}
-          <path d={tailPath} stroke="#23332f" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-          <path d={litPath} stroke="#23332f" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-          <motion.path
+          <path d={tailPath} stroke="var(--color-line)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          <path d={litPath} stroke="var(--color-line)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          <m.path
             d={litPath}
-            stroke="#36e6a0"
+            stroke="var(--color-signal)"
             strokeWidth={1.5}
             vectorEffect="non-scaling-stroke"
             initial={{ pathLength: reduce ? 1 : 0 }}
@@ -122,7 +122,7 @@ export function IdeaTrace() {
             transition={trace}
           />
           {vias.map(([cx, cy]) => (
-            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={2.5} fill="#080b0d" stroke="#23332f" strokeWidth={1.5} />
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={2.5} fill="var(--color-ink)" stroke="var(--color-line)" strokeWidth={1.5} />
           ))}
           {nodesDesktop.map((n) => (
             <Node key={n.x} x={n.x} y={n.y} delay={nodeDelay(n.f)} reduce={reduce} />
@@ -142,7 +142,7 @@ export function IdeaTrace() {
       <div className="md:hidden" aria-hidden="true">
         <div className="relative">
           <span className="absolute top-2 left-[7px] h-[calc(3*7rem)] w-[1.5px] bg-line" />
-          <motion.span
+          <m.span
             className="absolute top-2 left-[7px] h-[calc(3*7rem)] w-[1.5px] origin-top bg-signal"
             initial={{ scaleY: reduce ? 1 : 0 }}
             animate={{ scaleY: 1 }}
@@ -155,14 +155,14 @@ export function IdeaTrace() {
               return (
                 <li key={stage} className={`relative pl-12 ${last ? "" : "h-28"}`}>
                   <span className="absolute top-0 left-0 size-4 border-[1.5px] border-line bg-ink" />
-                  <motion.span
+                  <m.span
                     className="absolute top-0 left-0 grid size-4 place-items-center border-[1.5px] border-signal bg-signal"
                     initial={{ opacity: reduce ? 1 : 0 }}
                     animate={{ opacity: 1 }}
                     transition={reduce ? { duration: 0 } : { delay, duration: NODE_FADE, ease: EASE }}
                   >
                     <span className="size-1.5 bg-ink" />
-                  </motion.span>
+                  </m.span>
                   <span className="absolute top-[7px] left-4 h-[1.5px] w-6 bg-line" />
                   <span className="absolute top-[4px] left-[38px] size-[5px] rounded-full border-[1.5px] border-line bg-ink" />
                   <p className="font-display text-sm leading-4 text-text">{stage}</p>

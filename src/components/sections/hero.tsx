@@ -1,10 +1,10 @@
 import { Container } from "@/components/ui/container";
-import { ButtonLink } from "@/components/ui/button";
-import { ResumeActions } from "@/components/ui/resume-actions";
+import { Download } from "lucide-react";
+import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { IdeaTrace } from "@/components/hero/idea-trace";
 import { hero, site } from "@/content/site";
 
-const gridMask = "radial-gradient(ellipse 85% 80% at 35% 35%, #000 25%, transparent 100%)";
+const gridMask = "radial-gradient(ellipse 100% 75% at 30% 30%, #000 35%, transparent 80%)";
 
 export function Hero() {
   return (
@@ -32,7 +32,10 @@ export function Hero() {
           <ButtonLink href="/#work" variant="primary">
             Explore projects
           </ButtonLink>
-          <ResumeActions />
+          <ButtonAnchor href={site.resume.file} download={site.resume.downloadName}>
+            <Download aria-hidden="true" />
+            Download resume
+          </ButtonAnchor>
           <ButtonLink href="/#contact" variant="quiet" className="sm:ml-2">
             Contact
           </ButtonLink>

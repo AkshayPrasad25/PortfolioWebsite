@@ -4,7 +4,7 @@ import { award, hackathons } from "@/content/recognition";
 export function Recognition() {
   return (
     <Section id="recognition" title="Recognition">
-      <div className="border-l-2 border-signal pl-6">
+      <div>
         <h3 className="font-display text-3xl font-medium tracking-[-0.03em] text-text">{award.name}, twice</h3>
         <p className="mt-2 text-muted">{award.org}</p>
         <ul className="mt-4 space-y-1 text-text">

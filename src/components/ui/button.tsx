@@ -7,7 +7,7 @@ const base =
   "inline-flex items-center gap-2 rounded-[3px] text-sm font-medium transition-colors duration-150 focus-visible:outline-offset-4 [&_svg]:size-4 [&_svg]:shrink-0";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-signal px-4 py-2.5 text-ink hover:bg-[#5cf0b6]",
+  primary: "bg-signal px-4 py-2.5 text-ink hover:bg-signal-bright",
   secondary: "border border-line bg-surface px-4 py-2.5 text-text hover:border-muted/60 hover:bg-raised",
   quiet: "px-0 py-1 text-muted underline decoration-line underline-offset-[6px] hover:text-text hover:decoration-signal",
 };

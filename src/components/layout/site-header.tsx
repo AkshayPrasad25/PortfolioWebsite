@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { FileText, Menu, X } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/container";
@@ -17,6 +18,9 @@ const nav = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const onResume = pathname === site.resume.page;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -28,18 +32,34 @@ export function SiteHeader() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const mq = window.matchMedia("(min-width: 48rem)");
+    const onMq = () => mq.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    mq.addEventListener("change", onMq);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+      mq.removeEventListener("change", onMq);
+    };
   }, [open]);
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
-        scrolled || open ? "border-line bg-ink/85 backdrop-blur-md" : "border-transparent bg-transparent"
+        open
+          ? "border-line bg-ink"
+          : scrolled
+            ? "border-line bg-ink/85 backdrop-blur-md"
+            : "border-transparent bg-transparent"
       }`}
     >
-      <Container className="flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="font-display text-[1.0625rem] font-medium tracking-[-0.01em] text-text">
+      <Container className="flex h-16 items-center justify-between gap-3 sm:gap-6">
+        <Link href="/" className="font-display text-[1.0625rem] whitespace-nowrap font-medium tracking-[-0.01em] text-text">
           {site.name}
         </Link>
 
@@ -58,14 +78,17 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href={site.resume.page}
-            className="inline-flex items-center gap-2 rounded-[3px] border border-signal/50 px-3 py-1.5 text-sm font-medium text-signal transition-colors hover:bg-signal hover:text-ink"
+            aria-current={onResume ? "page" : undefined}
+            className={`inline-flex items-center gap-2 rounded-[3px] border border-signal/50 px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-signal hover:text-ink sm:px-3 ${
+              onResume ? "bg-signal text-ink" : "text-signal"
+            }`}
           >
-            <FileText aria-hidden="true" className="size-4" />
+            <FileText aria-hidden="true" className="hidden size-4 min-[400px]:block" />
             Resume
           </Link>
           <button
             type="button"
-            className="inline-flex size-9 items-center justify-center rounded-[3px] text-muted hover:text-text md:hidden"
+            className="-mr-2.5 inline-flex size-11 items-center justify-center rounded-[3px] text-muted hover:text-text md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}

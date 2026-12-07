@@ -18,7 +18,7 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-full max-w-[76rem] -translate-x-1/2 lg:block"
         >
-          <div className="gutter-trace absolute inset-y-0 left-0 w-px" />
+          <div className="gutter-trace absolute inset-y-0 left-6 w-px" />
         </div>
         <About />
         <Experience />

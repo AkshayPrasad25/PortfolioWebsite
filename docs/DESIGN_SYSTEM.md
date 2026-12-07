@@ -22,6 +22,7 @@ reads as one path. Everything else is quiet, precise and dark.
 | `line` | #23332F | borders, hairlines, grid |
 | `signal` | #36E6A0 | the trace, the primary action, focus rings, section nodes. Nothing else. |
 | `wire` | #48C9E8 | secondary diagram nodes, and the LLM step in FinPilot's diagram |
+| `signal-bright` | #5CF0B6 | primary button hover only |
 | `text` | #E8F0ED | main text |
 | `muted` | #91A29C | secondary text |
 
@@ -32,14 +33,14 @@ remove one. No gradients, no glows, no neon text shadows.
 
 - **Space Grotesk** (`font-display`): headings and the name. Weight 500. Tight
   tracking (−0.02em to −0.04em at display sizes). Sentence case always.
-- **Inter** (`font-sans`): body. 17px / 1.65. Max line length 65ch (`max-w-[65ch]`).
+- **Inter** (`font-sans`): body. 17px / 1.65. Max line length `max-w-measure` (36rem, about 68 characters).
 - **JetBrains Mono** (`font-mono`): only for things that are actually technical:
   technology names (`Tag`), dates, diagram labels, config values like
   `ALLOW_EXTERNAL_LLM=false`. Never for section labels or decoration.
 
 Scale (Tailwind classes): `text-xs` 13, `text-sm` 15, `text-base` 17, `text-lg`
-21, `text-xl` 26, `text-2xl` 33, `text-3xl` fluid 36–52, `text-display` fluid
-48–108.
+21, `text-xl` 26, `text-2xl` 33, `text-3xl` fluid 36–52, `text-title` fluid 44–64 (page titles),
+`text-display` fluid 48–108.
 
 ### Don'ts
 

@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/container";
 import { ButtonAnchor } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
 import { CaseSection } from "@/components/work/case-section";
+import { CaseNav } from "@/components/work/case-nav";
 import { SystemFlow } from "@/components/work/system-flow";
 import { allCaseStudies, finpilot, type FinPilotCaseStudy, type Project } from "@/content/projects";
 import { site } from "@/content/site";
@@ -50,7 +51,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const project: Project = allCaseStudies[index];
   const next = allCaseStudies[(index + 1) % allCaseStudies.length];
   const fp = isFinPilot(project) ? project : null;
-  const hasLinks = Boolean(fp || project.links.length || project.codeNote);
+  const hasLinks = Boolean(fp || project.links.length);
 
   const nav: { id: string; label: string }[] = [
     { id: "overview", label: "Overview" },
@@ -68,14 +69,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <ProjectJsonLd project={project} />
       <Link
         href="/#work"
-        className="inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-text"
+        className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-sm text-muted transition-colors duration-150 hover:text-text"
       >
         <ArrowLeft aria-hidden="true" className="size-4" />
         All work
       </Link>
 
       <header className="mt-10 max-w-[48rem]">
-        <h1 className="font-display text-3xl font-medium tracking-[-0.04em] text-text sm:text-[4rem] sm:leading-none">
+        <h1 className="font-display text-title font-medium tracking-[-0.04em] text-text">
           {project.name}
         </h1>
         <p className="mt-4 text-lg text-muted">{project.tagline}</p>
@@ -100,33 +101,20 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
       <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
         <aside className="hidden lg:col-span-3 lg:block">
-          <nav aria-label="On this page" className="sticky top-28">
-            <ul className="space-y-2 border-l border-line">
-              {nav.map((n) => (
-                <li key={n.id}>
-                  <a
-                    href={`#${n.id}`}
-                    className="-ml-px block border-l border-transparent py-0.5 pl-4 text-sm text-muted transition-colors duration-150 hover:border-signal hover:text-text"
-                  >
-                    {n.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <CaseNav items={nav} />
         </aside>
 
         <div className="space-y-14 lg:col-span-8 lg:col-start-5">
           <CaseSection id="overview" title="Overview">
-            <p className="max-w-[65ch] text-muted">{project.summary}</p>
+            <p className="max-w-measure text-muted">{project.summary}</p>
           </CaseSection>
 
           <CaseSection id="problem" title="The problem">
-            <p className="max-w-[65ch] text-muted">{project.problem}</p>
+            <p className="max-w-measure text-muted">{project.problem}</p>
           </CaseSection>
 
           <CaseSection id="built" title="What I built">
-            <ul className="max-w-[65ch] space-y-3 text-muted">
+            <ul className="max-w-measure space-y-3 text-muted">
               {project.contribution.map((c) => (
                 <li key={c} className="flex gap-3">
                   <span aria-hidden="true" className="mt-[0.7rem] size-1.5 shrink-0 border border-muted" />
@@ -138,7 +126,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
           {fp ? (
             <CaseSection id="build-story" title="How it was built">
-              <div className="max-w-[65ch] space-y-4 text-muted">
+              <div className="max-w-measure space-y-4 text-muted">
                 {fp.buildStory.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
@@ -147,8 +135,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           ) : null}
 
           <CaseSection id="how-it-works" title="How it works">
-            {fp ? <p className="mb-6 max-w-[65ch] text-text">{fp.pipelineNote}</p> : null}
+            {fp ? <p className="mb-6 max-w-measure text-text">{fp.pipelineNote}</p> : null}
             <SystemFlow project={project} />
+            {!hasLinks && project.codeNote ? (
+              <p className="mt-6 text-sm text-muted">{project.codeNote}</p>
+            ) : null}
           </CaseSection>
 
           {project.decisions.length ? (
@@ -157,7 +148,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 {project.decisions.map((d) => (
                   <li key={d.title} className="border-t border-line py-5 first:border-t-0 first:pt-0">
                     <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-text">{d.title}</h3>
-                    <p className="mt-2 max-w-[65ch] text-muted">{d.body}</p>
+                    <p className="mt-2 max-w-measure text-muted">{d.body}</p>
                   </li>
                 ))}
               </ul>
@@ -172,7 +163,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   <ul className="mt-3 space-y-3 text-sm text-muted">
                     {fp.working.map((w) => (
                       <li key={w} className="flex gap-3">
-                        <span aria-hidden="true" className="mt-[0.5rem] size-1.5 shrink-0 bg-signal" />
+                        <span aria-hidden="true" className="mt-[0.5rem] size-1.5 shrink-0 bg-muted" />
                         <span>{w}</span>
                       </li>
                     ))}
@@ -183,14 +174,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   <ul className="mt-3 space-y-3 text-sm text-muted">
                     {fp.notBuilt.map((w) => (
                       <li key={w} className="flex gap-3">
-                        <span aria-hidden="true" className="mt-[0.5rem] size-1.5 shrink-0 border border-line" />
+                        <span aria-hidden="true" className="mt-[0.5rem] size-1.5 shrink-0 border border-muted" />
                         <span>{w}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
-              <p className="mt-8 max-w-[65ch] text-sm text-muted">{fp.tests}</p>
+              <p className="mt-8 max-w-measure text-sm text-muted">{fp.tests}</p>
             </CaseSection>
           ) : null}
 
@@ -203,16 +194,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                     Open the demo
                     <ArrowUpRight aria-hidden="true" />
                   </ButtonAnchor>
-                  <span className="text-xs text-muted">Synthetic data</span>
                 </div>
-                <p className="mt-4 max-w-[52ch] text-sm text-muted">{fp.demo.note}</p>
-                <dl className="mt-5 inline-grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border border-line p-4 text-sm rounded-[4px]">
-                  <dt className="col-span-2 text-text">Demo login</dt>
-                  <dt className="text-muted">Email</dt>
-                  <dd className="font-mono text-xs break-all text-text">{fp.demo.login}</dd>
-                  <dt className="text-muted">Password</dt>
-                  <dd className="font-mono text-xs break-all text-text">{fp.demo.password}</dd>
-                </dl>
+                <p className="mt-4 max-w-[30rem] text-sm text-muted">{fp.demo.note}</p>
+                <div className="mt-5 inline-block rounded-[4px] border border-line p-4 text-sm">
+                  <p className="text-text">Demo login</p>
+                  <dl className="mt-2 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-2">
+                    <dt className="text-muted">Email</dt>
+                    <dd className="font-mono text-xs break-all text-text select-all">{fp.demo.login}</dd>
+                    <dt className="text-muted">Password</dt>
+                    <dd className="font-mono text-xs break-all text-text select-all">{fp.demo.password}</dd>
+                  </dl>
+                </div>
               </div>
             ) : null}
             {project.links.length ? (
@@ -229,7 +221,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               </ul>
             ) : null}
             {project.codeNote ? (
-              <p className={`max-w-[52ch] text-sm text-muted ${fp || project.links.length ? "mt-5" : ""}`}>
+              <p className={`max-w-[30rem] text-sm text-muted ${fp || project.links.length ? "mt-5" : ""}`}>
                 {project.codeNote}
               </p>
             ) : null}
@@ -240,13 +232,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
       <Link
         href={`/work/${next.slug}`}
-        className="group mt-24 block border-y border-line py-8 transition-colors duration-150 hover:bg-raised/40"
+        className="group mt-24 block border-y border-line py-8"
       >
         <span className="block text-sm text-muted">Next project</span>
         <span className="mt-1 block font-display text-3xl font-medium tracking-[-0.03em] text-text transition-colors duration-150 group-hover:text-signal">
           {next.name}
         </span>
-        <span className="mt-2 block max-w-[52ch] text-muted">{next.tagline}</span>
+        <span className="mt-2 block max-w-[30rem] text-muted">{next.tagline}</span>
       </Link>
     </Container>
   );

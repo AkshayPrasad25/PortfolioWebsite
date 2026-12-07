@@ -21,12 +21,12 @@ export function Section({ id, title, lead, children, className = "" }: SectionPr
     <section id={id} aria-labelledby={headingId} className={`relative py-20 sm:py-24 ${className}`}>
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <header className="relative lg:col-span-4">
+          <header className="relative lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
             <span
               aria-hidden="true"
-              className="absolute top-[0.7rem] -left-[calc(3rem+4px)] hidden size-2 border border-signal bg-ink lg:block"
+              className="absolute top-[0.7rem] -left-[calc(1.5rem+3.5px)] hidden size-2 border border-signal bg-ink lg:block"
             />
-            <h2 id={headingId} className="text-2xl font-medium tracking-[-0.02em] text-text lg:sticky lg:top-28">
+            <h2 id={headingId} className="text-2xl font-medium tracking-[-0.02em] text-text">
               {title}
             </h2>
             {lead ? <p className="mt-4 max-w-sm text-muted">{lead}</p> : null}
