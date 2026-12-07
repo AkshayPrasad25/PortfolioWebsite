@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { ArrowLeft, Download, ExternalLink } from "lucide-react";
+import { Container } from "@/components/ui/container";
+import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
+import { site } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "Resume",
+  description: `Resume of ${site.name}, ${site.role} at ${site.employer}.`,
+};
+
+function PdfLinks() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <ButtonAnchor href={site.resume.file} target="_blank" rel="noopener noreferrer">
+        <ExternalLink aria-hidden="true" />
+        Open PDF in a new tab
+      </ButtonAnchor>
+      <ButtonAnchor href={site.resume.file} download={site.resume.downloadName}>
+        <Download aria-hidden="true" />
+        Download resume
+      </ButtonAnchor>
+    </div>
+  );
+}
+
+function Fallback() {
+  return (
+    <div className="flex h-full flex-col items-start justify-center gap-5 rounded-[4px] border border-line bg-surface p-6">
+      <p className="max-w-[40ch] text-muted">The PDF can&apos;t be shown inside this page on your device or browser.</p>
+      <PdfLinks />
+    </div>
+  );
+}
+
+export default function ResumePage() {
+  return (
+    <Container className="py-16">
+      <ButtonLink href="/" variant="quiet">
+        <ArrowLeft aria-hidden="true" />
+        Back to home
+      </ButtonLink>
+      <h1 className="mt-10 font-display text-3xl font-medium tracking-[-0.02em] text-text">Resume</h1>
+      <p className="mt-3 text-muted">
+        {site.name}, {site.role}
+      </p>
+      <div className="mt-8 hidden sm:block">
+        <PdfLinks />
+      </div>
+      <div className="mt-10 sm:hidden">
+        <Fallback />
+      </div>
+      <object
+        data={site.resume.file}
+        type="application/pdf"
+        aria-label={`Resume of ${site.name}, PDF`}
+        title={`Resume of ${site.name}`}
+        className="mt-10 hidden h-[80vh] w-full rounded-[4px] border border-line bg-surface sm:block"
+      >
+        <Fallback />
+      </object>
+    </Container>
+  );
+}
