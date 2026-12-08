@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, MouseEvent as ReactMouseEvent } from "react";
 import { FileText, Menu, X } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/container";
@@ -88,6 +88,16 @@ export function SiteHeader() {
 
   const closeMenu = () => setOpen(false);
 
+  /* On the home page, Next treats a link to "/" as a no-op, so the name scrolls to the top itself and drops any #section from the URL. */
+  const goHome = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    if (!onHome || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (window.location.hash) history.replaceState(history.state, "", "/");
+  };
+
   return (
     <>
       <header
@@ -103,6 +113,7 @@ export function SiteHeader() {
         <Container className="flex h-16 items-center justify-between gap-3 sm:gap-6">
           <Link
             href="/"
+            onClick={goHome}
             className="font-display text-[1.0625rem] whitespace-nowrap font-medium tracking-[-0.01em] text-text"
           >
             {site.name}
