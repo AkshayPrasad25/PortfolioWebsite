@@ -1,10 +1,9 @@
-import { ViewTransition } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { ButtonAnchor } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
-import { NAV_FORWARD, TraceLine } from "@/components/motion";
+import { TraceLine } from "@/components/motion";
 import { CaseSection } from "@/components/work/case-section";
 import { CaseNav, CaseNavMobile } from "@/components/work/case-nav";
 import { CopyButton } from "@/components/work/copy-button";
@@ -32,9 +31,7 @@ export async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "par
   if (!found) notFound();
   const { project, next } = found;
   const fp = isFinPilot(project) ? project : null;
-  const hasLinks = Boolean(fp || project.links.length);
-  // A case study with no decisions and no links is thin: one compact column, no side nav.
-  const thin = !fp && !hasLinks && project.decisions.length === 0;
+  const hasLinks = Boolean(fp || project.links.length || project.codeNote);
 
   const nav: { id: string; label: string }[] = [
     { id: "overview", label: "Overview" },
@@ -53,9 +50,7 @@ export async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "par
 
       <header className="mt-10 max-w-[48rem]">
         <h1 className="font-display text-title font-medium tracking-[-0.04em] text-text">
-          <ViewTransition name={`case-title-${project.slug}`} share="morph" default="none">
-            <span className="-ms-[0.035em] inline-block">{project.name}</span>
-          </ViewTransition>
+          <span className="-ms-[0.035em] inline-block">{project.name}</span>
         </h1>
         <p className="mt-4 text-lg text-muted">{project.tagline}</p>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-muted">
@@ -77,15 +72,13 @@ export async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "par
         </ul>
       </header>
 
-      <div className={thin ? "mt-12" : "mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8"}>
-        {thin ? null : (
-          <aside className="hidden lg:col-span-3 lg:block">
-            <CaseNav items={nav} />
-          </aside>
-        )}
+      <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <aside className="hidden lg:col-span-3 lg:block">
+          <CaseNav items={nav} />
+        </aside>
 
-        <div className={thin ? "max-w-[48rem] space-y-14" : "space-y-14 lg:col-span-8 lg:col-start-5"}>
-          {thin ? null : <CaseNavMobile items={nav} />}
+        <div className="space-y-14 lg:col-span-8 lg:col-start-5">
+          <CaseNavMobile items={nav} />
 
           <CaseSection id="overview" title="Overview">
             <p className="max-w-measure text-muted">{project.summary}</p>
@@ -119,9 +112,6 @@ export async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "par
           <CaseSection id="how-it-works" title="How it works">
             {fp ? <p className="mb-6 max-w-measure text-text">{fp.pipelineNote}</p> : null}
             <SystemFlow project={project} />
-            {!hasLinks && project.codeNote ? (
-              <p className="mt-6 text-sm text-muted">{project.codeNote}</p>
-            ) : null}
           </CaseSection>
 
           {project.decisions.length ? (
@@ -220,7 +210,6 @@ export async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "par
 
       <Link
         href={`/work/${next.slug}`}
-        transitionTypes={NAV_FORWARD}
         prefetch
         className="group trace-host mt-24 block border-y border-line py-8"
       >

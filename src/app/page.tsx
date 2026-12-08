@@ -5,12 +5,11 @@ import { Work } from "@/components/sections/work";
 import { Recognition } from "@/components/sections/recognition";
 import { Skills } from "@/components/sections/skills";
 import { Contact } from "@/components/sections/contact";
-import { PageTransition } from "@/components/motion";
 import { PersonJsonLd } from "@/components/seo/person-jsonld";
 
 export default function HomePage() {
   return (
-    <PageTransition>
+    <>
       <PersonJsonLd />
       <Hero />
       <div className="gutter-page relative">
@@ -46,6 +45,6 @@ export default function HomePage() {
         <Skills />
         <Contact />
       </div>
-    </PageTransition>
+    </>
   );
 }

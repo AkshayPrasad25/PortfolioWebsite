@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense, ViewTransition } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { PageTransition, NAV_BACK } from "@/components/motion";
 import { allCaseStudies } from "@/content/projects";
 import { site } from "@/content/site";
 import { baseOpenGraph, firstSentence } from "@/lib/seo";
@@ -45,30 +44,19 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 export default function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   return (
     <Container className="pt-12 pb-24">
-      <PageTransition>
-        <Link
-          href="/#work"
-          transitionTypes={NAV_BACK}
-          className="group -my-2.5 inline-flex items-center gap-2 py-2.5 text-sm text-muted transition-colors duration-150 hover:text-text"
-        >
-          <ArrowLeft
-            aria-hidden="true"
-            className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none"
-          />
-          All work
-        </Link>
-        <Suspense
-          fallback={
-            <ViewTransition exit="skeleton-exit" default="none">
-              <CaseStudySkeleton />
-            </ViewTransition>
-          }
-        >
-          <ViewTransition enter="reveal-enter" default="none">
-            <CaseStudy params={params} />
-          </ViewTransition>
-        </Suspense>
-      </PageTransition>
+      <Link
+        href="/#work"
+        className="group -my-2.5 inline-flex items-center gap-2 py-2.5 text-sm text-muted transition-colors duration-150 hover:text-text"
+      >
+        <ArrowLeft
+          aria-hidden="true"
+          className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none"
+        />
+        All work
+      </Link>
+      <Suspense fallback={<CaseStudySkeleton />}>
+        <CaseStudy params={params} />
+      </Suspense>
     </Container>
   );
 }

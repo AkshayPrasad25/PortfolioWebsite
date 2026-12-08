@@ -78,6 +78,15 @@ Scale (Tailwind classes): `text-xs` 13, `text-sm` 15, `text-base` 17, `text-lg`
 Revised 2026-12-08: Akshay asked for richer motion. This replaces the earlier "one orchestrated
 moment" rule. Full spec, tokens and primitives: `docs/MOTION_AND_FINISH_PLAN.md` sections 2 and 3.
 
+**Update 2026-12-08 (after Akshay's review):** page view transitions (the directional slide and
+the project-title morph) and the scroll-driven section-heading rise were removed. Routes now fade
+in once (320 ms opacity plus an 8 px rise, `.page-enter`, end state at once under reduced motion);
+route changes land at the top without smooth scrolling (`data-scroll-behavior="smooth"` on
+`<html>`). Section headings are always static. The nav current-section underline is per link,
+exactly the text width, and changes colour only on hover. Recognition shows three Intel awards
+(Fearless Innovation ×2, Quality ×1, Results Driven ×1) in the same table component as the
+hackathons. Where the text below mentions hand-offs, the morph or heading rises, it is historical.
+
 **Thesis: a signal travels the board.** The hero draws the circuit once (Idea → Deploy, each
 node lighting with one ping). As you scroll, the same signal runs down the gutter spine and
 lights each section node when it arrives. Section headings surface just before it. Everything

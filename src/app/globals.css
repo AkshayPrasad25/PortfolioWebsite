@@ -64,11 +64,9 @@
     --dur-press: 100ms;
     --dur-quick: 160ms;
     --dur-base: 280ms;
-    --dur-page: 420ms;
     --dur-rise: 900ms;
     --dur-trace: 1600ms;
     --rise-sm: 0.5rem;
-    --slide-page: 24px;
     --stagger: 90ms;
     /* Documentation only: the scroll signal sits at 60% of the viewport height (CSS uses 40vh offsets). */
     --trace-head: 60%;
@@ -350,12 +348,6 @@
       animation: node-scrub linear both;
       animation-timeline: view();
       animation-range: cover 40vh cover calc(40vh + 8px);
-    }
-
-    .heading-rise {
-      animation: rise linear both;
-      animation-timeline: --h;
-      animation-range: cover 14vh cover 38vh;
     }
   }
 }
@@ -664,92 +656,19 @@
   }
 }
 
-/* ---- Page hand-off (React <ViewTransition>) ---- */
-::view-transition {
-  pointer-events: none;
+/* ---- Page entrance: the page content fades in once per route ---- */
+.page-enter {
+  animation: page-enter 320ms var(--ease-out-expo) backwards;
 }
 
-::view-transition-group(site-header) {
-  animation: none;
-  z-index: 100;
-}
-
-::view-transition-old(site-header) {
-  display: none;
-}
-
-::view-transition-new(site-header) {
-  animation: none;
-}
-
-::view-transition-old(.page-forward) {
-  animation: var(--dur-quick) var(--ease-in-quart) both vt-out;
-  --vt-x: calc(-1 * var(--slide-page));
-}
-
-::view-transition-new(.page-forward) {
-  animation: 260ms var(--ease-out-expo) 100ms both vt-in;
-  --vt-x: var(--slide-page);
-}
-
-::view-transition-old(.page-back) {
-  animation: var(--dur-quick) var(--ease-in-quart) both vt-out;
-  --vt-x: var(--slide-page);
-}
-
-::view-transition-new(.page-back) {
-  animation: 260ms var(--ease-out-expo) 100ms both vt-in;
-  --vt-x: calc(-1 * var(--slide-page));
-}
-
-::view-transition-group(.morph) {
-  animation-duration: var(--dur-page);
-  animation-timing-function: var(--ease-in-out-quart);
-}
-
-/* Blur is allowed here only: the snapshot is an isolated, short-lived layer. */
-::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
-}
-
-::view-transition-new(.reveal-enter) {
-  animation: 260ms var(--ease-out-expo) both vt-rise;
-}
-
-::view-transition-old(.skeleton-exit) {
-  animation: var(--dur-quick) var(--ease-in-quart) both vt-fade-out;
-}
-
-@keyframes vt-out {
-  to {
-    opacity: 0;
-    translate: var(--vt-x) 0;
-  }
-}
-
-@keyframes vt-in {
+@keyframes page-enter {
   from {
     opacity: 0;
-    translate: var(--vt-x) 0;
+    transform: translateY(var(--rise-sm));
   }
-}
-
-@keyframes via-blur {
-  40% {
-    filter: blur(2px);
-  }
-}
-
-@keyframes vt-rise {
-  from {
-    opacity: 0;
-    translate: 0 var(--rise-sm);
-  }
-}
-
-@keyframes vt-fade-out {
   to {
-    opacity: 0;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -771,7 +690,7 @@
   .spine-fill,
   .section-node-lit,
   .terminal-node-lit,
-  .heading-rise {
+  .page-enter {
     animation: none !important;
   }
 
@@ -781,12 +700,5 @@
 
   .trace-draw-y {
     transform: none;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
   }
 }

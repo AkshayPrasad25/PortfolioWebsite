@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { SiteHeader } from "@/components/layout/site-header";
+import { PageEnter } from "@/components/motion";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { site } from "@/content/site";
 import { baseOpenGraph, siteDescription, siteTitle } from "@/lib/seo";
@@ -44,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -54,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SiteHeader />
         <main id="main" className="flex-1">
-          {children}
+          <PageEnter>{children}</PageEnter>
         </main>
         <SiteFooter />
       </body>

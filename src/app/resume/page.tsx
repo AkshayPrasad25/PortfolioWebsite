@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Download, ExternalLink, FileText } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { NAV_BACK, PageTransition } from "@/components/motion";
 import { ButtonAnchor } from "@/components/ui/button";
 import { site } from "@/content/site";
 import { baseOpenGraph, defaultOgImage } from "@/lib/seo";
@@ -64,11 +63,10 @@ function FileMeta() {
 
 export default function ResumePage() {
   return (
-    <PageTransition>
+    <>
       <Container className="py-16">
         <Link
           href="/"
-          transitionTypes={NAV_BACK}
           className="group -my-2.5 inline-flex items-center gap-2 py-2.5 text-sm text-muted transition-colors duration-150 hover:text-text"
         >
           <ArrowLeft
@@ -105,6 +103,6 @@ export default function ResumePage() {
           </object>
         </div>
       </Container>
-    </PageTransition>
+    </>
   );
 }

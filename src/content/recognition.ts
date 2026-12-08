@@ -1,11 +1,13 @@
 /** Recognition. Exact names, organisers and placements as Akshay gave them. */
 
-export const award = {
-  name: "Fearless Innovation Award",
+/** Intel awards, as Akshay confirmed them. Counts are times received. */
+export const intelAwards = {
   org: "Intel",
-  times: 2,
-  reasons: ["30+ MES API integrations", "OAuth modernisation"],
-  context: "Both during the enterprise migration of legacy manufacturing applications.",
+  awards: [
+    { name: "Fearless Innovation", count: 2, for: "MES API integrations and OAuth modernisation" },
+    { name: "Quality", count: 1, for: "Code quality" },
+    { name: "Results Driven", count: 1, for: "Security" },
+  ],
 } as const;
 
 export type Hackathon = {

@@ -19,6 +19,15 @@ contracts.
 "multi-agent". No phone number. The FinPilot demo password stays. No new runtime dependencies.
 The CSP does not change.
 
+> **Update 2026-12-08 (after Akshay's review):** page view transitions (P9 hand-off, A11, B2), the
+> project-title morph and the scroll-driven section-heading rise (A7) were removed. They are
+> replaced by a 320 ms page fade-in (`.page-enter` in `globals.css`, keyed by pathname in
+> `components/motion/page-enter.tsx`, off under reduced motion), with route changes landing at the
+> top instantly. Headings are static. The Intel awards are now three (Fearless Innovation ×2,
+> Quality ×1, Results Driven ×1), shown with the hackathons in one shared `RecordTable`. B-X8's
+> thin case-study layout is withdrawn: every case study uses the same layout. Sections below
+> that describe the removed motion are kept as history.
+
 ---
 
 ## 1. Critique: what keeps it from feeling senior-built

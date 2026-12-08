@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { FileText, Menu, X } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/container";
-import { NAV_BACK } from "@/components/motion";
 
 const nav = [
   { href: "/#about", label: "About", id: "about" },
@@ -17,25 +16,18 @@ const nav = [
   { href: "/#contact", label: "Contact", id: "contact" },
 ];
 
-/** Every section the page observes, in page order. Skills has no nav entry: the indicator fades out there. */
+/** Every section the page observes, in page order. Skills has no nav entry: no link is underlined there. */
 const sectionIds = ["about", "experience", "work", "recognition", "skills", "contact"];
-
-type Pos = { x: number; w: number };
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
-  const [last, setLast] = useState<string | null>(null);
-  const [pos, setPos] = useState<Record<string, Pos>>({});
-  const [animateIndicator, setAnimateIndicator] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
   const pathname = usePathname();
   const onHome = pathname === "/";
   const onResume = pathname === site.resume.page;
-  const linkProps = onHome ? {} : { transitionTypes: NAV_BACK };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -74,30 +66,6 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  /* Indicator geometry: measured on mount, on resize and when the web fonts land. Never during scroll. */
-  const measure = useCallback(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const next: Record<string, Pos> = {};
-    list.querySelectorAll<HTMLAnchorElement>("a[data-section]").forEach((a) => {
-      next[a.dataset.section as string] = { x: a.offsetLeft, w: a.offsetWidth };
-    });
-    setPos(next);
-  }, []);
-
-  useLayoutEffect(() => {
-    measure();
-    const list = listRef.current;
-    const ro = list ? new ResizeObserver(measure) : null;
-    if (list) ro?.observe(list);
-    window.addEventListener("resize", measure);
-    void document.fonts?.ready.then(measure);
-    return () => {
-      ro?.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [measure]);
-
   /* Current section: the last one whose top is above 40% of the viewport. Home page only. */
   useEffect(() => {
     if (!onHome) return;
@@ -108,7 +76,6 @@ export function SiteHeader() {
       let id: string | null = null;
       for (const el of els) if (el.getBoundingClientRect().top <= line) id = el.id;
       setCurrent(id);
-      if (id && nav.some((n) => n.id === id)) setLast(id);
     };
     pick();
     const io = new IntersectionObserver(pick, { rootMargin: "0px 0px -60% 0px", threshold: [0, 1] });
@@ -116,26 +83,8 @@ export function SiteHeader() {
     return () => {
       io.disconnect();
       setCurrent(null);
-      setAnimateIndicator(false);
     };
   }, [onHome]);
-
-  const target = current ? pos[current] : undefined;
-  /* When there's no current link (Skills, or above About), the indicator fades out where it last was. */
-  const rest = last ? pos[last] : undefined;
-  const indicatorStyle: CSSProperties = target
-    ? { transform: `translateX(${target.x}px) scaleX(${target.w})`, opacity: 1 }
-    : rest
-      ? { transform: `translateX(${rest.x}px) scaleX(${rest.w})`, opacity: 0 }
-      : { transform: "scaleX(0)", opacity: 0 };
-
-  /* Once the indicator has been placed, later moves travel; its first appearance doesn't slide in from the left. */
-  useEffect(() => {
-    if (target && !animateIndicator) {
-      const id = requestAnimationFrame(() => setAnimateIndicator(true));
-      return () => cancelAnimationFrame(id);
-    }
-  }, [target, animateIndicator]);
 
   const closeMenu = () => setOpen(false);
 
@@ -143,7 +92,6 @@ export function SiteHeader() {
     <>
       <header
         ref={headerRef}
-        style={{ viewTransitionName: "site-header" }}
         className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
           open
             ? "border-line bg-ink"
@@ -155,47 +103,38 @@ export function SiteHeader() {
         <Container className="flex h-16 items-center justify-between gap-3 sm:gap-6">
           <Link
             href="/"
-            {...linkProps}
             className="font-display text-[1.0625rem] whitespace-nowrap font-medium tracking-[-0.01em] text-text"
           >
             {site.name}
           </Link>
 
-          <nav aria-label="Primary" className="relative hidden md:block">
-            <ul ref={listRef} className="flex items-center gap-7 text-sm text-muted">
+          <nav aria-label="Primary" className="hidden md:block">
+            <ul className="flex items-center gap-7 text-sm text-muted">
               {nav.map((item) => {
                 const active = onHome && current === item.id;
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      {...linkProps}
                       data-section={item.id}
                       aria-current={active ? "location" : undefined}
-                      className={`transition-colors duration-150 hover:text-text ${active ? "text-text" : ""}`}
+                      className={`relative transition-colors duration-150 hover:text-text ${active ? "text-text" : ""}`}
                     >
                       {item.label}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 -bottom-[7px] h-px origin-left bg-signal ${active ? "scale-x-100 transition-[scale] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none" : "scale-x-0"}`}
+                      />
                     </Link>
                   </li>
                 );
               })}
             </ul>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-[6px] left-0 h-px w-px origin-left bg-signal"
-              style={{
-                ...indicatorStyle,
-                transition: animateIndicator
-                  ? "transform var(--dur-base) var(--ease-in-out-quart), opacity var(--dur-quick) linear"
-                  : "none",
-              }}
-            />
           </nav>
 
           <div className="flex items-center gap-2">
             <Link
               href={site.resume.page}
-              {...linkProps}
               aria-current={onResume ? "page" : undefined}
               className={`inline-flex items-center gap-2 rounded-[3px] border border-signal/50 px-2.5 py-1.5 text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 hover:bg-signal hover:text-ink active:translate-y-px sm:px-3 ${
                 onResume ? "bg-signal text-ink" : "text-signal"
@@ -228,7 +167,7 @@ export function SiteHeader() {
 
       {/*
         Full-screen panel on solid ink, below the header bar. It lives outside <header> because the header's
-        backdrop-filter and view-transition-name would both turn it into the containing block for fixed children.
+        backdrop-filter would turn it into the containing block for fixed children.
       */}
       <nav
         id="mobile-nav"
@@ -242,7 +181,6 @@ export function SiteHeader() {
               <li key={item.href} className="mobile-nav-item border-b border-line" style={{ "--i": i } as CSSProperties}>
                 <Link
                   href={item.href}
-                  {...linkProps}
                   onClick={closeMenu}
                   className="block py-4 font-display text-xl text-text"
                 >

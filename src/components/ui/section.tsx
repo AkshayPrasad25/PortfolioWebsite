@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Container } from "./container";
 
 type SectionProps = {
@@ -35,10 +35,7 @@ export function Section({ id, title, lead, children, className = "", tone = "def
             <span aria-hidden="true" className={`section-node border border-signal bg-ink ${nodePosition}`} />
             <span aria-hidden="true" className={`section-node-lit bg-signal ${nodePosition}`} />
             <h2 id={headingId} className="text-2xl font-medium tracking-[-0.02em] text-text">
-              {/* The timeline sits on the untransformed mask, not on the moving span. */}
-              <span className="rise-mask block" style={{ viewTimeline: "--h block" } as CSSProperties}>
-                <span className="heading-rise block">{title}</span>
-              </span>
+              {title}
             </h2>
             {lead ? <p className="mt-4 max-w-sm text-muted">{lead}</p> : null}
           </header>
