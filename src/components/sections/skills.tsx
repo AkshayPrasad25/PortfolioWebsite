@@ -4,7 +4,7 @@ import { skillGroups } from "@/content/skills";
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills">
+    <Section id="skills" title="Skills" tone="compact">
       <dl>
         {skillGroups.map((g) => (
           <div key={g.domain} className="grid gap-4 border-t border-line py-6 md:grid-cols-3 md:gap-8">

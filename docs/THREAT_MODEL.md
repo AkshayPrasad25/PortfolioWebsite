@@ -57,7 +57,7 @@ Severity reflects realistic likelihood x impact for a static portfolio.
 | T15 | **Referrer leakage** to third parties | Low | Low | `Referrer-Policy: strict-origin-when-cross-origin`; external links also use `noreferrer` |
 | T16 | **Powerful browser features abused** (camera, mic, geolocation, payment, topics) | Very low | Low | `Permissions-Policy` denies them all |
 | T17 | **Cross-window attacks** (window.opener, XS-leaks) | Very low | Low | `Cross-Origin-Opener-Policy: same-origin` |
-| T18 | **Cache filling / cost**: random `/work/<slug>` URLs are rendered and cached on demand (Cache Components cannot use `dynamicParams = false`) | Low | Low | Pages are tiny; first hit streams `200` + `noindex`, later hits `404`. Accepted, see F-07 |
+| T18 | **Cache filling / cost**: random `/work/<slug>` URLs are rendered and cached on demand (Cache Components cannot use `dynamicParams = false`), including a `"use cache"` entry keyed on the slug and an OG PNG render | Low | Low | In-memory LRU bounded by `cacheMaxMemorySize`; first hit streams `200` + `noindex`, later hits `404`. Accepted, see F-07 and F-11 |
 | T19 | **Misconfigured canonical origin**: `NEXT_PUBLIC_SITE_URL` unset on Vercel -> canonical/OG/JSON-LD point at `http://localhost:3000` | Medium | Low-Med (SEO, broken share cards) | Checklist item; suggested code fallback in F-06 |
 
 ## Out of scope / not applicable

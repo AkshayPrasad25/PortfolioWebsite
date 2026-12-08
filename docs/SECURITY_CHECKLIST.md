@@ -68,7 +68,7 @@ curl -s "$BASE/" | grep -oE '(src|href)="https?://[^"]+' | sort -u
 
 Then in a browser (Chrome and Firefox, ideally Safari):
 
-- [ ] DevTools console on `/`, `/resume`, `/work/finpilot`: **no CSP violation messages**.
+- [ ] DevTools console on `/`, `/resume`, `/work/finpilot`, `/work/<unknown>`: **no CSP violation messages**, including during scroll, a client navigation and the demo-login copy button.
 - [ ] Hero animation and fonts render; client-side navigation between pages works.
 - [ ] `/resume` on a desktop width shows the embedded PDF (not the fallback box).
 - [ ] "Open PDF in a new tab" and "Download resume" work.

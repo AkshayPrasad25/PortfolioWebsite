@@ -18,20 +18,34 @@ export function Recognition() {
       <div className="mt-14">
         <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-text">Hackathons</h3>
 
-        <table className="mt-4 hidden w-full border-collapse text-left md:table">
+        <table className="mt-4 hidden w-full table-fixed border-collapse text-left md:table">
           <caption className="sr-only">Hackathon results, newest first</caption>
-          <thead className="sr-only">
-            <tr>
-              <th scope="col">Date</th>
-              <th scope="col">Event</th>
-              <th scope="col">Result</th>
-              <th scope="col">Project</th>
+          <colgroup>
+            <col className="w-28" />
+            <col />
+            <col className="w-[28%]" />
+            <col className="w-[20%]" />
+          </colgroup>
+          <thead>
+            <tr className="text-xs text-muted">
+              <th scope="col" className="pb-3 pr-4 font-normal">
+                Date
+              </th>
+              <th scope="col" className="pb-3 pr-4 font-normal">
+                Event
+              </th>
+              <th scope="col" className="pb-3 pr-4 font-normal">
+                Result
+              </th>
+              <th scope="col" className="pb-3 font-normal">
+                Project
+              </th>
             </tr>
           </thead>
           <tbody>
             {hackathons.map((h) => (
               <tr key={`${h.event}-${h.date}`} className="border-t border-line align-top">
-                <td className="w-28 py-4 pr-4 font-mono text-xs text-muted">{h.date}</td>
+                <td className="py-4 pr-4 font-mono text-xs text-muted tabular-nums">{h.date}</td>
                 <th scope="row" className="py-4 pr-4 font-normal">
                   <span className="block text-text">{h.event}</span>
                   <span className="block text-sm text-muted">{h.host}</span>
@@ -50,7 +64,7 @@ export function Recognition() {
         <ul className="mt-4 md:hidden">
           {hackathons.map((h) => (
             <li key={`${h.event}-${h.date}`} className="border-t border-line py-4 last:border-b">
-              <p className="font-mono text-xs text-muted">{h.date}</p>
+              <p className="font-mono text-xs text-muted tabular-nums">{h.date}</p>
               <p className="mt-1 text-text">
                 {h.event} <span className="text-sm text-muted">{h.host}</span>
               </p>

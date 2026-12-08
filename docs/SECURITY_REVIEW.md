@@ -1,6 +1,6 @@
 # Security review
 
-Branch: `feat/portfolio-v1`. Reviewed: 2026-12-07. Reviewer: security agent.
+Branch: `feat/portfolio-v1`. Reviewed: 2026-12-07, motion pass re-reviewed 2026-12-08. Reviewer: security agent.
 Companion docs: [THREAT_MODEL.md](./THREAT_MODEL.md), [SECURITY_CHECKLIST.md](./SECURITY_CHECKLIST.md).
 
 Status key: **fixed** (changed in this review), **accepted** (risk understood, no change),
@@ -20,6 +20,7 @@ Status key: **fixed** (changed in this review), **accepted** (risk understood, n
 | F-08 | Info | `ButtonAnchor` lets a caller's `rel` override the safe default | open (hardening) |
 | F-09 | Info | Email address is public (mailto, JSON-LD) | accepted |
 | F-10 | Info | Resume PDF may be indexed by search engines | owner decision |
+| F-11 | Low | Unknown slugs: one cached 404 page, one `"use cache"` entry and one rendered OG PNG per junk URL | accepted (hardening open) |
 
 Clean checks (no finding): `target="_blank"` usage, `dangerouslySetInnerHTML`, secrets, `http://` links,
 external scripts, source maps, stray public files, PDF active content, open redirects, dependency
@@ -98,9 +99,12 @@ In `next dev` only, `'unsafe-eval'` is added to `script-src` (React's dev error 
   Even with `'unsafe-inline'` the CSP still blocks every third-party script/style/font/image/connect
   origin, `<base>` hijacking, form posting elsewhere and framing.
 - **Styles.** `'unsafe-inline'` is required for `style-src`: React server-renders `style=""`
-  attributes (framer-motion initial states such as `opacity:0.001` / `transform:scaleY(0)`, the hero
-  mask, `system-flow.tsx` layout) and `next/font` inlines `@font-face`. Framer-motion's runtime
-  updates go through the CSSOM (`element.style`), which CSP does not restrict.
+  attributes. Since the motion pass (framer-motion removed, 2026-12-08) these are CSS custom
+  properties that drive the CSS-only motion (`--delay`, `--node-delay`, `--ack`, `--i`, ...), the
+  hero and system-flow grid masks, `view-timeline` on section headings and `view-transition-name` on
+  the header: 49 attributes on `/`, 31 on `/work/finpilot`, 7 on `/resume`. All values are repo
+  constants. Runtime writes from JS (`hero-grid.tsx`, the nav indicators) go through the CSSOM
+  (`element.style`), which CSP does not restrict. No inline `<style>` elements are served.
 - **`object-src 'self'` / `frame-src 'self'`** are needed for the `/resume` `<object>` PDF embed.
   `'none'` would be stricter but would break the embed.
 - **`upgrade-insecure-requests` omitted.** Every subresource is same-origin and relative, `default-src
@@ -210,3 +214,69 @@ results, which may or may not be wanted.
 | `npx tsc --noEmit` | passes |
 | `npx eslint next.config.ts` | passes |
 | Headers config | Loaded through Next's own `loadConfig` + `loadCustomRoutes`: both rules validate; `poweredByHeader=false` |
+
+### Note: case-study status codes (motion pass, B1)
+
+`/work/[slug]` no longer awaits `params` at the top of the page (fixes the `instant-shell-url-data`
+insight). The URL-dependent part streams inside Suspense, so an **unknown** slug now returns a 200
+shell and then streams the not-found UI. Next adds `<meta name="robots" content="noindex">` for that
+case, and `generateMetadata` also sets the title "Project not found" with `robots: { index: false }`.
+Known slugs are prerendered via `generateStaticParams`. The copy buttons on the demo login use
+`navigator.clipboard.writeText` only: no clipboard reads, no Permissions-Policy change.
+
+## Motion pass review (2026-12-08)
+
+Scope: everything in `git diff HEAD` plus untracked files after the motion and finish pass
+(`docs/MOTION_AND_FINISH_PLAN.md`), against the `next start` build on port 3100.
+
+**Result: no Critical, High or Medium findings. One Low (F-11), CSP unchanged, one comment fixed.**
+
+### What was checked
+
+| Check | Result |
+| --- | --- |
+| New HTML sinks (`innerHTML`, `dangerouslySetInnerHTML`, `insertAdjacentHTML`, `eval`, `new Function`, `document.write`) | None added. Only the two JSON-LD scripts from the first review |
+| User input reaching the DOM | None. No `location`, `hash`, `searchParams`, storage, `postMessage` or cookie reads in `src/`. The only request input is the `[slug]` param, used for an exact-match lookup in `allCaseStudies` |
+| Slug reflection | `/work/x<script>…` and `/work/"><svg onload=…>` checked: the slug appears only percent-encoded (og/twitter image URL, RSC payload). `generateMetadata` returns a fixed "Project not found" title for unknown slugs and never echoes the slug |
+| `CopyButton` (`components/work/copy-button.tsx`) | `navigator.clipboard.writeText` of a repo constant on a user click only. No clipboard reads, no Permissions-Policy change needed (`clipboard-write` defaults to `self`). Timer cleared on unmount. Verified in Chrome: copies `demo@finpilot.dev` |
+| Listeners / rAF | `hero-grid.tsx`: pointer listeners on the hero only, rAF loop stops itself once converged and is cancelled on cleanup, disabled for touch and reduced motion via `useSyncExternalStore(matchMedia)` (subscribe/unsubscribe paired). `in-view.tsx`: observer disconnected, `visibilitychange` removed. `site-header.tsx` and `case-nav.tsx`: scroll/resize/keydown/pointerdown/matchMedia/ResizeObserver/IntersectionObserver all removed in cleanup; scroll work is rAF-throttled. No leaks, no unbounded loops |
+| `ViewTransition` / `transitionTypes` | Names are built from repo slugs (`case-title-${project.slug}`); transition types are constant arrays. No CSP impact (React drives the browser View Transitions API, no injected styles) |
+| CSP in a real browser | Playwright + Chrome, 1440 and 390 widths, on `/`, `/resume`, `/work/finpilot`, `/work/aquaai`, `/work/nope` and a never-seen slug (200 streamed path), with scrolling, pointer movement, a client navigation `/` -> `/work/finpilot` -> back, and the copy button: **0 `securitypolicyviolation` events, 0 CSP console errors, 0 requests to other origins** |
+| Headers (curl) | Full set present on `/`, `/resume`, `/work/finpilot`, `/work/nope` (404) and a fresh unknown slug (200); PDF keeps its `frame-ancestors 'self'` / `SAMEORIGIN` override |
+| `style-src 'unsafe-inline'` after removing framer-motion | Still needed (see "CSP rationale", Styles). `next.config.ts` comment updated |
+| `framer-motion` removal | Gone from `package.json`, `package-lock.json` and `src/` |
+| `npm audit` / `npm audit --omit=dev` | 0 vulnerabilities / 0 vulnerabilities |
+| `target="_blank"` | All 5 sites have `rel="noopener noreferrer"` (`ui/button.tsx:53`, `sections/work.tsx:105`, `layout/site-footer.tsx:20,26`, `resume/page.tsx:31`) |
+| Phone number in `src/` | None (the resume PDF remains the known exception, F-01) |
+| Secrets | None. Only the intentional FinPilot demo login (F-04), now also exposed through a copy button, which changes nothing about F-04 |
+| New external origins | None. No URL added by the diff |
+| `npx tsc --noEmit`, `npx eslint .` | pass |
+
+### F-11 Unknown slugs fill bounded caches (Low, accepted, hardening open)
+
+The motion pass moved the URL-dependent part of `/work/[slug]` into Suspense and added
+`getCaseStudy(slug)` with `"use cache"` (`src/app/work/[slug]/case-study.tsx:19`). The cache key is
+the raw slug from the URL, so arbitrary input does become a key. Assessment:
+
+- **No cache poisoning.** The cached value is a pure function of the slug over repo constants, with no
+  headers, cookies or other request data in scope. An attacker can only cache `null` for a junk slug,
+  which is the correct answer for that slug anyway.
+- **Growth is bounded.** The default `"use cache"` handler is an in-memory LRU sized by
+  `cacheMaxMemorySize` (50 MB default) per instance; entries are lost on deploy and, on Vercel
+  serverless, rarely survive between instances at all. Measured on `next start`: 4,000 unique junk
+  slugs at ~37 req/s raised the server's RSS from 160 MB to 590 MB, with growth slowing to ~15 MB per
+  800 slugs at the end and the first junk slug still answered from cache (404). This is the same
+  per-slug page cache already accepted as F-07, plus a tiny `null` entry.
+- **The costlier path predates this diff:** `src/app/work/[slug]/opengraph-image.tsx:16` renders the
+  site OG PNG (~60 KB, a Satori render) for any unknown slug and returns 200.
+
+Hardening for the file owners (not applied, both are one-liners, needs a rebuild to verify):
+1. `case-study.tsx`, before `getCaseStudy`: reject unknown slugs so only known slugs become cache keys,
+   e.g. `if (!allCaseStudies.some((p) => p.slug === slug)) notFound();`.
+2. `opengraph-image.tsx:16`: `if (!project) notFound();` instead of rendering the site image.
+
+### Changed in this pass
+
+- `next.config.ts`: the CSP comment no longer cites framer-motion; it lists the real reasons
+  `style-src 'unsafe-inline'` is still needed. The policy itself is unchanged.
+- This section, the Styles bullet in "CSP rationale", and F-11 in the summary table.

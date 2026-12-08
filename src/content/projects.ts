@@ -59,12 +59,12 @@ export const finpilot: FinPilotCaseStudy = {
     "GitHub Actions",
   ],
   summary:
-    "Upload your bank statements as PDF (password-protected ones too) or CSV. FinPilot reads them, labels every transaction with a type and a category, and asks you about the ones it isn't sure of. Then it shows where your salary went for each pay cycle: income, spending, savings rate, investments, card payments, recurring payments and month-on-month trends.",
+    "Upload your bank statements as PDF (password-protected ones too) or CSV. FinPilot reads them, labels every transaction with a type and a category, and asks you about the ones it isn’t sure of. Then it shows where your salary went for each pay cycle: income, spending, savings rate, investments, card payments, recurring payments and month-on-month trends.",
   problem:
-    "Bank statements hold everything you need to understand your money, in a form that's hard to read. FinPilot turns them into answers, with one rule: every figure is calculated in code and traces back to the transactions behind it. Nothing is guessed by an AI.",
+    "Bank statements hold everything you need to understand your money, in a form that’s hard to read. FinPilot turns them into answers, with one rule: every figure is calculated in code and traces back to the transactions behind it. Nothing is guessed by an AI.",
   contribution: [
     "Product owner and engineering lead: I set the scope, wrote the architecture and reviewed every change.",
-    "Designed the TypeScript monorepo, the shared zod contracts and the database's row-level security.",
+    "Designed the TypeScript monorepo, the shared zod contracts and the database’s row-level security.",
     "Specified the deterministic finance engine and the single, gated LLM step.",
   ],
   buildStory: [
@@ -82,7 +82,7 @@ export const finpilot: FinPilotCaseStudy = {
     },
     {
       label: "Rebuild",
-      detail: "PDF tables are rebuilt from text positions. A running-balance check on every row blocks any file that doesn't add up.",
+      detail: "PDF tables are rebuilt from text positions. A running-balance check on every row blocks any file that doesn’t add up.",
       tone: "plain",
     },
     {
@@ -109,11 +109,11 @@ export const finpilot: FinPilotCaseStudy = {
   decisions: [
     {
       title: "The LLM never does maths",
-      body: "Money is computed in integer paise by a pure TypeScript engine. The model only suggests a category, and only when it's confident. It can't move a number.",
+      body: "Money is computed in integer paise by a pure TypeScript engine. The model only suggests a category, and only when it’s confident. It can’t move a number.",
     },
     {
       title: "The model never sees raw data",
-      body: "Descriptions are masked before they leave the app, and the LLM service is a separate Python FastAPI process. It's off by default (ALLOW_EXTERNAL_LLM=false), so out of the box FinPilot runs on rules alone.",
+      body: "Descriptions are masked before they leave the app, and the LLM service is a separate Python FastAPI process. It’s off by default (ALLOW_EXTERNAL_LLM=false), so out of the box FinPilot runs on rules alone.",
     },
     {
       title: "The database enforces privacy",
@@ -121,7 +121,7 @@ export const finpilot: FinPilotCaseStudy = {
     },
     {
       title: "Bad input is refused, not guessed",
-      body: "If a statement's running balance doesn't reconcile row by row, the import stops. A wrong total is worse than no total.",
+      body: "If a statement’s running balance doesn’t reconcile row by row, the import stops. A wrong total is worse than no total.",
     },
     {
       title: "One contract, both sides",
@@ -131,7 +131,7 @@ export const finpilot: FinPilotCaseStudy = {
   working: [
     "Sign-up and login",
     "PDF and CSV import, including password-protected PDFs, tested on a real SBI statement",
-    "Duplicate detection, and the guard that blocks a file whose running balance doesn't add up",
+    "Duplicate detection, and the guard that blocks a file whose running balance doesn’t add up",
     "Categorisation by rules and the LLM, a review queue, and undo",
     "Pay-cycle overview, spending trend, recurring payments and transactions",
   ],
@@ -139,7 +139,7 @@ export const finpilot: FinPilotCaseStudy = {
     "Insights and the AI assistant",
     "OCR for scanned PDFs, and credit card statements",
     "Goals and a portfolio view",
-    "Hosting, plus the consent screen and privacy notice India's DPDP Act requires",
+    "Hosting, plus the consent screen and privacy notice India’s DPDP Act requires",
     "A real-world accuracy test of the LLM (the 159 test cases currently run offline against a fake provider)",
     "Professional sign-off on the finance rules from a CA and a lawyer",
   ],
@@ -164,9 +164,9 @@ export const featured: Project[] = [
     status: "Hackathon build",
     stack: ["React", "Node.js", "Express", "Raspberry Pi", "Arduino", "Python"],
     summary:
-      "Built in under two days at a hackathon. A model hosted on a Raspberry Pi reads a plant's growth stage from camera images, while NPK, temperature, humidity and soil sensors drive the water and fertiliser pumps.",
+      "Built in under two days at a hackathon. A model hosted on a Raspberry Pi reads a plant’s growth stage from camera images, while NPK, temperature, humidity and soil sensors drive the water and fertiliser pumps.",
     problem:
-      "Plants need different water and nutrients at different stages of growth, and checking by hand doesn't scale. We wanted the system to see the stage and adjust on its own.",
+      "Plants need different water and nutrients at different stages of growth, and checking by hand doesn’t scale. We wanted the system to see the stage and adjust on its own.",
     contribution: [
       "Built the responsive React dashboard, with live charts of the sensor readings.",
       "Built the Express backend that orchestrates every hardware component, running commands on the Pi.",
@@ -194,12 +194,12 @@ export const featured: Project[] = [
   {
     slug: "autorasp",
     name: "AutoRasp",
-    tagline: "Backs up a server's critical files the moment a fire sensor trips.",
+    tagline: "Backs up a server’s critical files the moment a fire sensor trips.",
     kind: "Hackathon, team of 2",
     status: "Hackathon build",
     stack: ["Raspberry Pi", "FTP", "Sensors", "Web dashboard"],
     summary:
-      "A disaster-recovery device. When its fire or temperature sensor crosses a set threshold, it immediately backs up a server's critical files over FTP and to its own mounted storage.",
+      "A disaster-recovery device. When its fire or temperature sensor crosses a set threshold, it immediately backs up a server’s critical files over FTP and to its own mounted storage.",
     problem:
       "When a server room overheats or catches fire, the last copy of important files can go with it. AutoRasp makes the backup automatic and immediate, triggered by the danger itself.",
     contribution: [
@@ -214,7 +214,7 @@ export const featured: Project[] = [
     decisions: [
       {
         title: "Two destinations",
-        body: "Files go over FTP and onto the device's own storage, so one failed path doesn't lose the backup.",
+        body: "Files go over FTP and onto the device’s own storage, so one failed path doesn’t lose the backup.",
       },
     ],
     links: [],

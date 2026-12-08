@@ -7,8 +7,8 @@ components go through the design lead.
 
 Akshay's pitch is that he takes an idea all the way to a deployed product. The
 site draws that literally, once: a circuit trace on an engineering grid that
-runs **Idea → Architecture → Code → Deploy** in the hero. That trace is the one
-memorable thing. A single hairline continues down the left gutter of the page,
+runs **Idea → Architecture → Code → Deploy** in the hero. That trace is the
+memorable thing, and its signal is the spine of the motion language (see Motion). A single hairline continues down the left gutter of the page,
 and every section header sits on it as a small square node, so the whole page
 reads as one path. Everything else is quiet, precise and dark.
 
@@ -53,12 +53,20 @@ Scale (Tailwind classes): `text-xs` 13, `text-sm` 15, `text-base` 17, `text-lg`
 
 ## Layout
 
-- `Container`: max 76rem, padding 20/32/48px. Everything aligns to it.
+- `Container`: `max-w-(--container-page)`. The token is 76rem, 84rem from 112.5rem (1800px) and
+  90rem from 140rem (2240px); padding stays 20/32/48px. The home gutter wrapper uses the same token,
+  or the section nodes drift off the spine. Reading measures (`max-w-measure`, the 60ch caps) do not
+  grow with it.
+- Root type steps up on large screens so everything rem-based scales together: 106.25% (17px) from
+  112.5rem, 112.5% (18px) from 140rem. Display type reaches 102px at 1920 and 108px at 2560.
+- Hero: top-anchored, not centred. Content group at the top, the trace pinned to the bottom, the
+  hero capped at `min(100svh - 4rem, 56rem)` so the next section's node peeks above the fold.
 - `Section`: 12-column grid on `lg`. Title in the left 4 columns (sticky),
   content in the right 8. Stacked below `lg`. All sections use it; don't make
   a new section wrapper.
 - Left-aligned everywhere. Nothing centred except inside diagram nodes.
-- Vertical rhythm: sections `py-20 sm:py-24`. Within a section, 2.5rem between
+- Vertical rhythm: `Section` takes `tone`: `default` `py-20 sm:py-24`, `peak` (Work)
+  `py-24 sm:py-32 lg:py-40`, `compact` (Skills) `py-16 sm:py-20`. Within a section, 2.5rem between
   blocks, 1rem between a heading and its body.
 - Radius: 3px on buttons, 2px on tags, 4px on panels. Nothing rounder.
 - Borders over shadows. No drop shadows.
@@ -67,13 +75,38 @@ Scale (Tailwind classes): `text-xs` 13, `text-sm` 15, `text-base` 17, `text-lg`
 
 ## Motion
 
-- One orchestrated moment: the hero trace drawing itself on load (≈1.8s,
-  `ease-out-quart`), each node lighting as the trace reaches it.
-- No scroll-triggered fade-ups on sections. No hover lift on cards.
-- Motion that responds to the user is fine: hover colour changes (150ms),
-  the mobile menu, a disclosure opening.
-- `MotionProvider` sets `reducedMotion="user"`. Any custom animation must also
-  check `useReducedMotion()` and render the end state.
+Revised 2026-12-08: Akshay asked for richer motion. This replaces the earlier "one orchestrated
+moment" rule. Full spec, tokens and primitives: `docs/MOTION_AND_FINISH_PLAN.md` sections 2 and 3.
+
+**Thesis: a signal travels the board.** The hero draws the circuit once (Idea → Deploy, each
+node lighting with one ping). As you scroll, the same signal runs down the gutter spine and
+lights each section node when it arrives. Section headings surface just before it. Everything
+interactive answers with the same material, a 1-px trace that draws under it. Routes hand off
+(a short directional slide, with the project title morphing into the case-study title) instead
+of cutting.
+
+Rules:
+
+- Transform and opacity only. The one exception is `stroke-dashoffset` on trace SVGs. Colour and
+  border-colour transitions are fine for state feedback. Never animate layout properties,
+  `clip-path`, filters or shadows (the only exception is the view-transition snapshot blur).
+- Text never waits for JavaScript. Load choreography is CSS that starts at first paint. With JS
+  off, every word is visible and the trace still draws.
+- `prefers-reduced-motion: reduce` gives the end state at once: no load choreography, no scroll
+  scrubbing, no loop, no pulses, no page slides. State feedback (underline, indicators, "Copied")
+  still changes, instantly.
+- Arrivals use `--ease-out-expo` (or `--ease-out-quart` for the trace draw). Exits use
+  `--ease-in-quart` and are faster than entrances. No bounce, no elastic.
+- Stagger only real sequences (headline lines, pipeline steps, menu items). Total ≤ 400 ms.
+- Body copy never animates. No fade-ups, parallax, magnetic or gloss effects, scroll-jacking or
+  custom cursors.
+- Exactly one loop (the hero idle signal). It runs only while the hero is visible and the tab is
+  visible.
+- Hover effects only on interactive things. Tags, table rows and chips don't react.
+- Scroll-linked effects are CSS scroll-driven animations inside
+  `@supports (animation-timeline: view())`. Unsupported browsers get the static design.
+- Durations: press 100 ms, colour and exits 160 ms, underline and indicators 280 ms, page
+  hand-off 420 ms, headline rise 900 ms, trace draw 1.6 s.
 
 ## Components
 

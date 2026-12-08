@@ -34,7 +34,7 @@ export const site = {
 export const hero = {
   headline: "I turn ideas into real, working products.",
   intro:
-    "I build software end to end, from cloud infrastructure and backend services to the screen people use. Lately I'm exploring what intelligent systems can add.",
+    "I build software end to end, from cloud infrastructure and backend services to the screen people use. Lately I’m exploring what intelligent systems can add.",
   /** The four stages drawn by the hero trace. A real sequence, so it's ordered. */
   stages: ["Idea", "Architecture", "Code", "Deploy"],
 } as const;
@@ -52,7 +52,7 @@ export const about = {
     },
     {
       title: "Sweat the pixels",
-      body: "And I care how it feels at the end. A product that's correct underneath but awkward on screen isn't finished, so I build the interface with the same attention as the pipeline behind it.",
+      body: "And I care how it feels at the end. A product that’s correct underneath but awkward on screen isn’t finished, so I build the interface with the same attention as the pipeline behind it.",
     },
   ],
   education: {
@@ -64,6 +64,6 @@ export const about = {
 } as const;
 
 export const contact = {
-  headline: "Have an interesting idea? Let's build it.",
+  headline: "Have an interesting idea? Let’s build it.",
   body: "Email is the quickest way to reach me. I read everything and reply to anything about a role, a project or an idea worth building.",
 } as const;

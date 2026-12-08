@@ -13,8 +13,12 @@ import type { NextConfig } from "next";
  *   script-src needs 'unsafe-inline'. Residual risk is low: there is no user
  *   input, no dangerouslySetInnerHTML and no third-party script anywhere.
  * - style-src 'unsafe-inline': React server-renders style="" attributes
- *   (framer-motion initial states, hero mask, system-flow layout) and
- *   next/font injects inline @font-face rules.
+ *   (~30-50 per page: CSS custom properties that drive the CSS-only motion,
+ *   e.g. --delay / --node-delay / --ack / --i, plus mask-image on the hero and
+ *   system-flow grids, view-timeline on section headings, view-transition-name
+ *   on the header). These are content constants, never user input. JS writes
+ *   through el.style (CSSOM) are not governed by CSP. Re-checked after
+ *   framer-motion was removed (motion pass, 2026-12-08): still required.
  * - object-src / frame-src 'self': /resume embeds the same-origin PDF in <object>.
  * - Dev only: React needs 'unsafe-eval' for error overlays, HMR uses a websocket.
  */

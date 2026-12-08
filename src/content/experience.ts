@@ -37,14 +37,14 @@ export const experience: ExperienceItem[] = [
         title: "Delivery and security",
         points: [
           "Built CI/CD pipelines with GitHub Actions, Docker and Helm for 10+ microservices, replacing manual release steps.",
-          "Own the team's HashiCorp Vault integration, which replaced hardcoded credentials across 3 applications.",
+          "Own the team’s HashiCorp Vault integration, which replaced hardcoded credentials across 3 applications.",
           "Built a GitHub Copilot skill that generates the Helm files and Vault secrets for each new factory scenario.",
         ],
       },
       {
         title: "Testing",
         points: [
-          "Built and own the unified TestSuite (multithreaded load, interval and normal modes, with generated reports), now the team's default testing framework.",
+          "Built and own the unified TestSuite (multithreaded load, interval and normal modes, with generated reports), now the team’s default testing framework.",
           "Built a testing adapter that multiple teams now use to cut their testing time.",
         ],
       },

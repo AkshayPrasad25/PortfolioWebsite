@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
+import { BrokenTrace } from "@/app/broken-trace";
 import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Page not found" };
@@ -15,14 +16,7 @@ export default function NotFound() {
         style={{ maskImage: mask, WebkitMaskImage: mask }}
       />
       <Container className="relative pt-24 pb-32 sm:pt-32">
-        {/* A trace that stops short: one lit node, a dim run, an open end. Static. */}
-        <svg aria-hidden="true" viewBox="0 0 320 24" className="w-64 overflow-visible" fill="none">
-          <path d="M8 12 H200" stroke="var(--color-signal)" strokeWidth={1.5} />
-          <path d="M200 12 H260" stroke="var(--color-line)" strokeWidth={1.5} strokeDasharray="4 4" />
-          <rect x="0" y="4" width="16" height="16" fill="var(--color-signal)" />
-          <rect x="5" y="9" width="6" height="6" fill="var(--color-ink)" />
-          <circle cx="266" cy="12" r="4" fill="var(--color-ink)" stroke="var(--color-line)" strokeWidth={1.5} />
-        </svg>
+        <BrokenTrace />
         <p className="mt-6 font-mono text-xs text-muted">404</p>
         <h1 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] text-text">
           This page isn&apos;t here.

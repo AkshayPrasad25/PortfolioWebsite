@@ -12,7 +12,7 @@ export function Experience() {
               <span className="text-text">{item.company}</span>
               <span className="text-muted">{item.team}</span>
             </p>
-            <p className="mt-1 font-mono text-xs text-muted">
+            <p className="mt-1 font-mono text-xs text-muted tabular-nums">
               {item.start} – {item.end}
             </p>
             <p className="mt-5 max-w-[60ch] text-muted">{item.summary}</p>

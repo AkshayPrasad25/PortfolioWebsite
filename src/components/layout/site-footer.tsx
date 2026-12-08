@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { TraceLine } from "@/components/motion";
 import { Container } from "@/components/ui/container";
 
 export function SiteFooter() {
@@ -10,18 +11,21 @@ export function SiteFooter() {
         </p>
         <ul className="-my-3 flex gap-6 sm:my-0">
           <li>
-            <a className="inline-block py-3 hover:text-text sm:py-1" href={`mailto:${site.email}`}>
+            <a className="trace-host inline-block py-3 hover:text-text sm:py-1" href={`mailto:${site.email}`}>
               Email
+              <TraceLine className="[--trace-offset:0.55rem] sm:[--trace-offset:-2px]" />
             </a>
           </li>
           <li>
-            <a className="inline-block py-3 hover:text-text sm:py-1" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+            <a className="trace-host inline-block py-3 hover:text-text sm:py-1" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn
+              <TraceLine className="[--trace-offset:0.55rem] sm:[--trace-offset:-2px]" />
             </a>
           </li>
           <li>
-            <a className="inline-block py-3 hover:text-text sm:py-1" href={site.links.github} target="_blank" rel="noopener noreferrer">
+            <a className="trace-host inline-block py-3 hover:text-text sm:py-1" href={site.links.github} target="_blank" rel="noopener noreferrer">
               GitHub
+              <TraceLine className="[--trace-offset:0.55rem] sm:[--trace-offset:-2px]" />
             </a>
           </li>
         </ul>

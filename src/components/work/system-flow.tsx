@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+import { InView } from "@/components/motion";
 import type { Project } from "@/content/projects";
 
 type Node = Project["flow"][number];
@@ -12,6 +14,9 @@ const GRID_MASK =
   "radial-gradient(ellipse 70% 80% at 50% 50%, #000 40%, transparent 100%)";
 
 const GAP = "2.5rem";
+const STEP_MS = 340;
+const START_MS = 300;
+const V_TOTAL_MS = 1200;
 
 function chunk<T>(items: T[], size: number): T[][] {
   const rows: T[][] = [];
@@ -20,13 +25,31 @@ function chunk<T>(items: T[], size: number): T[][] {
   return rows;
 }
 
-function NodeBox({ node }: { node: Node }) {
+/** Node g is reached by connector g - 1; the first node acknowledges at the start. */
+const ackAt = (g: number) =>
+  g === 0 ? START_MS : (g - 1) * STEP_MS + START_MS + 260;
+
+const vars = (v: Record<string, string | number>) => v as CSSProperties;
+
+/** `ack` is when the pulse reaches this node, in ms from the diagram entering view. */
+function NodeBox({
+  node,
+  ack,
+  wide,
+}: {
+  node: Node;
+  ack: number;
+  wide?: boolean;
+}) {
   return (
     <div
-      className={`h-full rounded-[3px] border bg-surface p-3 ${toneBorder[node.tone ?? "plain"]}`}
+      className={`sf-node h-full rounded-[3px] border bg-surface p-3 ${toneBorder[node.tone ?? "plain"]}`}
+      style={vars({ "--ack": `${ack}ms` })}
     >
       <p className="font-mono text-xs text-text">{node.label}</p>
-      <p className="mt-1.5 max-w-[22ch] text-xs text-muted">{node.detail}</p>
+      <p className={`mt-1.5 text-xs text-muted ${wide ? "" : "max-w-[22ch]"}`}>
+        {node.detail}
+      </p>
     </div>
   );
 }
@@ -44,7 +67,7 @@ export function SystemFlow({ project }: { project: Project }) {
 
   return (
     <figure className="m-0">
-      <div className="relative py-6 sm:py-8" aria-hidden="true">
+      <InView amount={0.4} className="relative py-6 sm:py-8" aria-hidden="true">
         <div
           className="bg-grid pointer-events-none absolute -inset-x-4 inset-y-0"
           style={{ maskImage: GRID_MASK, WebkitMaskImage: GRID_MASK }}
@@ -60,9 +83,40 @@ export function SystemFlow({ project }: { project: Project }) {
                       className="absolute inset-y-0"
                       style={{ left: colOffset, right: colOffset }}
                     >
-                      <div className="absolute top-0 right-0 h-1/2 w-px bg-muted/50" />
-                      <div className="absolute top-1/2 right-0 left-0 h-px bg-muted/50" />
-                      <div className="absolute bottom-0 left-0 h-1/2 w-px bg-muted/50" />
+                      <div
+                        className="sf-connector absolute top-0 right-0 h-1/2 w-px bg-muted/50"
+                        style={vars({
+                          "--k": r * perRow - 1,
+                          "--sub": "0ms",
+                          "--seg": "40ms",
+                          "--gap": "1.25rem",
+                        })}
+                      >
+                        <span
+                          className="sf-pulse sf-turn sf-pulse-down"
+                        />
+                      </div>
+                      <div
+                        className="sf-connector sf-turn-h absolute top-1/2 right-0 left-0 h-px bg-muted/50"
+                        style={vars({ "--k": r * perRow - 1, "--sub": "40ms", "--seg": "180ms" })}
+                      >
+                        <span
+                          className="sf-pulse sf-turn sf-pulse-back"
+                        />
+                      </div>
+                      <div
+                        className="sf-connector absolute bottom-0 left-0 h-1/2 w-px bg-muted/50"
+                        style={vars({
+                          "--k": r * perRow - 1,
+                          "--sub": "220ms",
+                          "--seg": "40ms",
+                          "--gap": "1.25rem",
+                        })}
+                      >
+                        <span
+                          className="sf-pulse sf-turn sf-pulse-down"
+                        />
+                      </div>
                       <div className="absolute bottom-0 left-0 size-0 -translate-x-[3.5px] border-x-4 border-t-[6px] border-x-transparent border-t-muted/70" />
                     </div>
                   </div>
@@ -74,20 +128,29 @@ export function SystemFlow({ project }: { project: Project }) {
                     columnGap: GAP,
                   }}
                 >
-                  {row.map((node, i) => (
-                    <div key={node.label} className="relative">
-                      <NodeBox node={node} />
-                      {i < row.length - 1 ? (
-                        <>
-                          <div
-                            className="absolute top-1/2 left-full h-px bg-muted/50"
-                            style={{ width: GAP }}
-                          />
-                          <div className="absolute top-1/2 left-full size-0 -translate-y-1/2 translate-x-[calc(2.5rem-6px)] border-y-4 border-l-[6px] border-y-transparent border-l-muted/70" />
-                        </>
-                      ) : null}
-                    </div>
-                  ))}
+                  {row.map((node, i) => {
+                    const g = r * perRow + i;
+                    return (
+                      <div key={node.label} className="relative">
+                        <NodeBox node={node} ack={ackAt(g)} />
+                        {i < row.length - 1 ? (
+                          <>
+                            <div
+                              className="sf-connector absolute top-1/2 left-full h-px bg-muted/50"
+                              style={vars({
+                                width: GAP,
+                                "--k": g,
+                                "--gap": GAP,
+                              })}
+                            >
+                              <span className="sf-pulse" />
+                            </div>
+                            <div className="absolute top-1/2 left-full size-0 -translate-y-1/2 translate-x-[calc(2.5rem-6px)] border-y-4 border-l-[6px] border-y-transparent border-l-muted/70" />
+                          </>
+                        ) : null}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             ))}
@@ -95,18 +158,31 @@ export function SystemFlow({ project }: { project: Project }) {
 
           {/* below md */}
           <div className="relative md:hidden">
-            <div className="absolute top-3 bottom-3 left-[3px] w-px bg-muted/50" />
+            <div
+              className="sf-connector sf-vline absolute top-3 bottom-3 left-[3px] w-px bg-muted/50"
+            >
+              <span className="sf-pulse sf-pulse-line" />
+            </div>
             <div className="space-y-5">
-              {nodes.map((node) => (
+              {nodes.map((node, i) => (
                 <div key={node.label} className="relative pl-6">
                   <span className="absolute top-4 left-0 size-[7px] border border-line bg-ink" />
-                  <NodeBox node={node} />
+                  <NodeBox
+                    node={node}
+                    wide
+                    ack={
+                      START_MS +
+                      (nodes.length > 1
+                        ? (i / (nodes.length - 1)) * V_TOTAL_MS
+                        : 0)
+                    }
+                  />
                 </div>
               ))}
             </div>
           </div>
         </div>
-      </div>
+      </InView>
       <figcaption className="sr-only">
         How {project.name} works, in order.
       </figcaption>

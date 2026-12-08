@@ -44,13 +44,59 @@
   /* Page titles (case study h1, resume h1): 44px on phones, 64px from ~930px wide. */
   --text-title: clamp(2.75rem, 1.9rem + 3.6vw, 4rem);
   --text-title--line-height: 1;
+}
 
+/* Easing curves: static so the utilities (ease-out-expo, ...) always exist. Mirrored on :root below. */
+@theme static {
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @layer base {
+  /* Motion and layout tokens as plain custom properties, so CSS Modules can use var(--...) directly. */
+  :root {
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
+    --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+    --dur-press: 100ms;
+    --dur-quick: 160ms;
+    --dur-base: 280ms;
+    --dur-page: 420ms;
+    --dur-rise: 900ms;
+    --dur-trace: 1600ms;
+    --rise-sm: 0.5rem;
+    --slide-page: 24px;
+    --stagger: 90ms;
+    /* Documentation only: the scroll signal sits at 60% of the viewport height (CSS uses 40vh offsets). */
+    --trace-head: 60%;
+    --container-page: 76rem;
+  }
+
+  /* Wide screens: the root type and the page column grow together, so everything rem-based scales. */
+  @media (min-width: 112.5rem) {
+    :root {
+      --container-page: 84rem;
+    }
+    html {
+      font-size: 106.25%;
+    }
+  }
+
+  @media (min-width: 140rem) {
+    :root {
+      --container-page: 90rem;
+    }
+    html {
+      font-size: 112.5%;
+    }
+  }
+
   html {
     color-scheme: dark;
+    scroll-padding-top: 5rem;
     background: var(--color-ink);
     scroll-behavior: smooth;
     scrollbar-color: var(--color-line) var(--color-ink);
@@ -121,5 +167,626 @@
   /* Hairline for the section gutter trace. */
   .gutter-trace {
     background: linear-gradient(to bottom, transparent, var(--color-line) 6rem, var(--color-line) calc(100% - 6rem), transparent);
+  }
+}
+
+@layer components {
+  /* ---- Trace underline (P5). Host is the interactive element; TraceLine renders the children. ---- */
+  .trace-host {
+    position: relative;
+  }
+
+  .trace-line {
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--trace-offset, -1px);
+    height: 1px;
+    background: var(--color-signal);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-quick) var(--ease-in-quart);
+    pointer-events: none;
+  }
+
+  .trace-track {
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--trace-offset, -1px);
+    height: 1px;
+    background: var(--color-line);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .trace-host:hover .trace-line {
+      transform: scaleX(1);
+      transform-origin: left;
+      transition-duration: var(--dur-base);
+      transition-timing-function: var(--ease-out-expo);
+    }
+  }
+
+  .trace-host:focus-visible .trace-line {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition-duration: var(--dur-base);
+    transition-timing-function: var(--ease-out-expo);
+  }
+
+  /* ---- Hero load choreography. CSS only, starts at first paint, needs no JS. ---- */
+  .motion-surface {
+    animation: surface 600ms var(--ease-out-expo) var(--delay, 0ms) both;
+  }
+
+  .rise-mask {
+    overflow: clip;
+    padding-block-end: 0.12em;
+    margin-block-end: -0.12em;
+  }
+
+  .rise-line {
+    animation: rise var(--dur-rise) var(--ease-out-expo) var(--delay, 0ms) both;
+    margin-inline-start: -0.035em;
+  }
+
+  /* ---- Hero trace ---- */
+  .trace-draw {
+    animation: draw var(--dur-trace) var(--ease-out-quart) 500ms both;
+  }
+
+  .trace-draw-y {
+    transform-origin: top;
+    animation: draw-y var(--dur-trace) var(--ease-out-quart) 500ms both;
+  }
+
+  .node-light {
+    animation: node-light 200ms var(--ease-out-expo) var(--node-delay, 0ms) both;
+  }
+
+  .node-label {
+    animation: label-light 200ms var(--ease-out-expo) var(--node-delay, 0ms) both;
+  }
+
+  .node-ping {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ping 600ms var(--ease-out-expo) var(--node-delay, 0ms) both;
+  }
+
+  /* Runs only while the hero board is in view (InView sets data-inview) and the tab is visible. */
+  .idle-signal {
+    animation: idle-signal 7s var(--ease-in-out-quart) 3.2s infinite both;
+    animation-play-state: paused;
+  }
+
+  [data-inview="true"] .idle-signal {
+    animation-play-state: running;
+  }
+
+  /* ---- Hero grid spotlight (fine pointers only; the component renders nothing otherwise) ---- */
+  .bg-grid-hot {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-line) 70%, var(--color-muted)) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 70%, var(--color-muted)) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .grid-spot {
+    opacity: 0;
+    transition: opacity var(--dur-quick) var(--ease-in-quart);
+  }
+
+  .grid-spot[data-active="true"] {
+    opacity: 1;
+    transition-duration: var(--dur-base);
+    transition-timing-function: var(--ease-out-expo);
+  }
+
+  /* ---- The spine: one scroll-linked signal down the gutter, and the nodes it lights ---- */
+  /* An 11px-wide clip box centred on the 1px line, so the 5px head isn't clipped sideways. */
+  .spine {
+    position: absolute;
+    inset-block: 0;
+    left: calc(1.5rem - 5px);
+    width: 11px;
+    overflow: clip;
+    view-timeline: --spine block;
+    /* The default (auto) inset is the scroll-padding (5rem for the sticky header), which ends the fill early. */
+    view-timeline-inset: 0;
+  }
+
+  .spine-fill {
+    position: absolute;
+    inset-block: 0;
+    left: 5px;
+    width: 1px;
+    background: color-mix(in oklab, var(--color-signal) 55%, var(--color-line));
+    transform: translateY(-100%);
+  }
+
+  .spine-head {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: var(--color-signal);
+    transform: translateX(-50%);
+  }
+
+  .section-node-lit,
+  .terminal-node-lit {
+    opacity: 0;
+  }
+
+  /*
+   * Where the spine ends. The signal sits at 60% of the viewport, so the spine has to end at least 40svh above the
+   * bottom of the document for the fill to finish; the footer (about 6rem) already provides part of that. Any
+   * remainder beyond 14rem is added as space below Contact so the terminal node never lands on Contact's own node.
+   */
+  .gutter-page {
+    --spine-end: max(0px, calc(40svh - 6rem));
+  }
+
+  @media (min-width: 64rem) {
+    .gutter-page {
+      padding-bottom: max(0px, calc(var(--spine-end) - 14rem));
+    }
+  }
+}
+
+/* Scroll-driven parts. Browsers without support, and reduced motion, keep the static hairline and nodes. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .spine-fill {
+      animation: spine linear both;
+      animation-timeline: --spine;
+      animation-range: cover 40vh cover calc(100% - 60vh);
+    }
+
+    .section-node-lit,
+    .terminal-node-lit {
+      animation: node-scrub linear both;
+      animation-timeline: view();
+      animation-range: cover 40vh cover calc(40vh + 8px);
+    }
+
+    .heading-rise {
+      animation: rise linear both;
+      animation-timeline: --h;
+      animation-range: cover 14vh cover 38vh;
+    }
+  }
+}
+
+/* ---- Mobile menu panel (opens from the header button; display is toggled by the hidden attribute) ---- */
+#mobile-nav {
+  transition:
+    opacity var(--dur-base) var(--ease-out-expo),
+    transform var(--dur-base) var(--ease-out-expo),
+    display var(--dur-base) allow-discrete;
+}
+
+#mobile-nav[hidden] {
+  display: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--dur-quick) var(--ease-in-quart),
+    transform var(--dur-quick) var(--ease-in-quart),
+    display var(--dur-quick) allow-discrete;
+}
+
+@starting-style {
+  #mobile-nav:not([hidden]) {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+#mobile-nav .mobile-nav-item {
+  transition:
+    opacity var(--dur-quick) var(--ease-in-quart),
+    transform var(--dur-quick) var(--ease-in-quart);
+}
+
+#mobile-nav[hidden] .mobile-nav-item {
+  opacity: 0;
+  transform: translateY(var(--rise-sm));
+}
+
+#mobile-nav:not([hidden]) .mobile-nav-item {
+  transition:
+    opacity var(--dur-base) var(--ease-out-expo) calc(var(--i, 0) * 40ms),
+    transform var(--dur-base) var(--ease-out-expo) calc(var(--i, 0) * 40ms);
+}
+
+@starting-style {
+  #mobile-nav:not([hidden]) .mobile-nav-item {
+    opacity: 0;
+    transform: translateY(var(--rise-sm));
+  }
+}
+
+/* ---- Keyframes ---- */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-sm));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes node-light {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes label-light {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes idle-signal {
+  0% {
+    stroke-dashoffset: 0.05;
+  }
+  20%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes spine {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes node-scrub {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Component motion that used to live in CSS Modules (SystemFlow pulse, FinPilot pipeline chips, 404 trace).
+ * Kept global on purpose: separate module chunks were preloaded on every route by the prefetched not-found
+ * and home segments and then reported as "preloaded but not used". It is ~2 KB.
+ */
+@layer components {
+  /* SystemFlow: one pulse at a time travels the connectors once when the diagram enters view. */
+  .sf-connector {
+    overflow: clip;
+  }
+
+  .sf-pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 1px;
+    background: var(--color-signal);
+    transform: translateX(-16px);
+  }
+
+  .sf-pulse-down {
+    width: 1px;
+    height: 16px;
+    transform: translateY(-16px);
+  }
+
+  .sf-pulse-back {
+    left: auto;
+    right: 0;
+    transform: translateX(16px);
+  }
+
+  .sf-pulse-line {
+    width: 1px;
+    height: 16px;
+    transform: translateY(-16px);
+  }
+
+  .sf-turn-h {
+    container-type: inline-size;
+  }
+
+  .sf-vline {
+    container-type: size;
+  }
+
+  /* 404 broken trace. Static (finished) by default; the animated variant runs only when motion is allowed. */
+  .bt-lit {
+    stroke-dasharray: 1 1;
+  }
+
+  .bt-node {
+    fill: var(--color-signal);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-inview="true"] .sf-pulse {
+    animation: pulse-x 260ms var(--ease-in-out-quart) calc(var(--k) * 340ms + 300ms + var(--sub, 0ms)) 1 both;
+  }
+
+  /* The wrap turn is three segments run back to back inside one 260ms step (no overlap with the next pulse). */
+  [data-inview="true"] .sf-turn {
+    animation-duration: var(--seg, 260ms);
+    animation-timing-function: linear;
+  }
+
+  [data-inview="true"] .sf-pulse-down {
+    animation-name: pulse-y;
+  }
+
+  [data-inview="true"] .sf-pulse-back {
+    animation-name: pulse-x-back;
+  }
+
+  [data-inview="true"] .sf-pulse-line {
+    animation: pulse-line 1200ms var(--ease-in-out-quart) 300ms 1 both;
+  }
+
+  [data-inview="true"] .sf-node {
+    animation: node-ack 240ms var(--ease-out-expo) var(--ack, 300ms) 1 both;
+  }
+
+  [data-inview="true"] .pipe-chip {
+    animation: chip-pass 360ms var(--ease-in-out-quart) calc(var(--i) * var(--stagger) + 200ms) 1 both;
+  }
+
+  .bt-animated .bt-lit {
+    animation: draw 900ms var(--ease-out-expo) 200ms both;
+  }
+
+  .bt-animated .bt-dashed {
+    animation: fade-in 200ms linear 1000ms both;
+  }
+
+  .bt-animated .bt-via {
+    animation: fade-in 200ms linear 1100ms both;
+  }
+}
+
+@keyframes pulse-x {
+  from {
+    transform: translateX(-16px);
+  }
+  to {
+    transform: translateX(var(--gap, 2.5rem));
+  }
+}
+
+@keyframes pulse-y {
+  from {
+    transform: translateY(-16px);
+  }
+  to {
+    transform: translateY(var(--gap, 1.25rem));
+  }
+}
+
+@keyframes pulse-x-back {
+  from {
+    transform: translateX(16px);
+  }
+  to {
+    transform: translateX(-100cqw);
+  }
+}
+
+@keyframes pulse-line {
+  from {
+    transform: translateY(-16px);
+  }
+  to {
+    transform: translateY(100cqh);
+  }
+}
+
+@keyframes node-ack {
+  50% {
+    border-color: var(--color-text);
+  }
+}
+
+@keyframes chip-pass {
+  40% {
+    border-color: var(--color-signal);
+    color: var(--color-text);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- Page hand-off (React <ViewTransition>) ---- */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page-forward) {
+  animation: var(--dur-quick) var(--ease-in-quart) both vt-out;
+  --vt-x: calc(-1 * var(--slide-page));
+}
+
+::view-transition-new(.page-forward) {
+  animation: 260ms var(--ease-out-expo) 100ms both vt-in;
+  --vt-x: var(--slide-page);
+}
+
+::view-transition-old(.page-back) {
+  animation: var(--dur-quick) var(--ease-in-quart) both vt-out;
+  --vt-x: var(--slide-page);
+}
+
+::view-transition-new(.page-back) {
+  animation: 260ms var(--ease-out-expo) 100ms both vt-in;
+  --vt-x: calc(-1 * var(--slide-page));
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--dur-page);
+  animation-timing-function: var(--ease-in-out-quart);
+}
+
+/* Blur is allowed here only: the snapshot is an isolated, short-lived layer. */
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+::view-transition-new(.reveal-enter) {
+  animation: 260ms var(--ease-out-expo) both vt-rise;
+}
+
+::view-transition-old(.skeleton-exit) {
+  animation: var(--dur-quick) var(--ease-in-quart) both vt-fade-out;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    translate: var(--vt-x) 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: var(--vt-x) 0;
+  }
+}
+
+@keyframes via-blur {
+  40% {
+    filter: blur(2px);
+  }
+}
+
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise-sm);
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---- Reduced motion: end state at once. State changes still happen, with zero duration. ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .idle-signal,
+  .node-ping,
+  .spine-fill,
+  .section-node-lit,
+  .terminal-node-lit,
+  .heading-rise {
+    animation: none !important;
+  }
+
+  .trace-draw {
+    stroke-dashoffset: 0;
+  }
+
+  .trace-draw-y {
+    transform: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

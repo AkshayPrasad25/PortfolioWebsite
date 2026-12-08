@@ -57,7 +57,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     domain: "AI and emerging tech",
-    note: "An area I'm exploring through my own projects.",
+    note: "An area I’m exploring through my own projects.",
     skills: [
       { name: "LLM integration" },
       { name: "AI-assisted development" },
