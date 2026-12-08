@@ -5,8 +5,8 @@ export const intelAwards = {
   org: "Intel",
   awards: [
     { name: "Fearless Innovation", count: 2, for: "MES API integrations and OAuth modernisation" },
-    { name: "Quality", count: 1, for: "Code quality" },
-    { name: "Results Driven", count: 1, for: "Security" },
+    { name: "Quality", count: 1, for: "Code quality, standards and security to Intel Foundry standards" },
+    { name: "Results Driven", count: 1, for: "Cloud infrastructure migration of an entire application" },
   ],
 } as const;
 

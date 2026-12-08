@@ -73,7 +73,8 @@ screener ("a small experiment", no link).
 
 - Intel awards (confirmed by Akshay), shown as a group like the hackathons: Fearless
   Innovation x2 (MES API integrations and OAuth modernisation), Quality x1 (code
-  quality), Results Driven x1 (security).
+  quality, standards and security to Intel Foundry standards), Results Driven x1
+  (cloud infrastructure migration of an entire application).
 - Hackathons: Aventus, DSCE, Jun 2023, grand prize (AutoRasp; 24-hour
   national, 50+ teams). Hack OverFlow, RNSIT, May 2023, 1st place web
   development (Howlr; 20+ teams). Sentinel Hack 4.0, KSIT, May 2023,
