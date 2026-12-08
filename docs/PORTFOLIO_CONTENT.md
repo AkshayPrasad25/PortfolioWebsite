@@ -41,8 +41,8 @@ present. Builds and migrates the applications factory-floor automation runs on.
   Helm files and Vault secrets per factory scenario.
 - Testing: built and owns the unified TestSuite (team default); a testing
   adapter used by multiple teams.
-- Also co-owns three other mission-critical foundry applications, including
-  their Angular front ends.
+- Also co-owns three other mission-critical foundry applications (backend only,
+  no front ends).
 
 Wording is public-safe: no internal system names beyond "MES", no cloud
 provider, no architecture detail.

@@ -54,4 +54,4 @@ export const experience: ExperienceItem[] = [
 
 /** Also co-owns these, stated without detail. */
 export const experienceFootnote =
-  "I also co-own three other mission-critical foundry applications, including their Angular front ends.";
+  "I also co-own three other mission-critical foundry applications.";
