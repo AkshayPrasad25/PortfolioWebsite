@@ -36,16 +36,18 @@ no counts tied to internal systems, no security-posture detail. Keep the weight
 of each achievement in generic terms, and add a specific back only when Akshay
 clears it.
 
+- Ownership: owns multiple factory-critical scenarios end to end, design to
+  deployment; co-owns other mission-critical manufacturing applications.
 - Modernisation: legacy manufacturing application to cloud-native
   microservices with a modern web front end (autoscaling, load balancing,
-  monitoring); cutover to a new integration layer with dozens of system
+  monitoring), now part of its ongoing migration to new factory execution
+  systems; cutover to a new integration layer with dozens of system
   integrations; a suite of REST APIs; move to a new cloud platform.
 - Delivery and security: containerised CI/CD; owns centralised secrets
   management; an AI-assisted tool that automates deployment and security
   configuration per factory scenario.
 - Testing: built and owns the team's unified test automation framework (team
   default); a shared testing tool used by multiple teams.
-- Also co-owns other mission-critical manufacturing applications.
 
 ## Projects (`src/content/projects.ts`)
 

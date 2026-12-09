@@ -27,9 +27,17 @@ export const experience: ExperienceItem[] = [
       "I build and modernise the software that factory automation in Intel Foundry depends on, across backend services, web front ends and the cloud platform they run on.",
     groups: [
       {
+        title: "Ownership",
+        points: [
+          "Own multiple factory-critical scenarios end to end, with full ownership from design through to deployment.",
+          "Co-own other mission-critical manufacturing applications.",
+        ],
+      },
+      {
         title: "Modernisation",
         points: [
           "Migrated a business-critical legacy manufacturing application to cloud-native microservices with a modern web front end, and kept it steady under peak production load with autoscaling, load balancing and monitoring.",
+          "Now part of the ongoing migration of that microservices platform to new factory execution systems.",
           "Took the cutover to a new manufacturing-systems integration layer to production, configuring dozens of system integrations.",
           "Designed and delivered a suite of REST APIs for the migration using clean architecture, working directly with cross-functional teams and customers.",
           "Moved the team’s applications onto a new cloud platform.",
@@ -53,7 +61,3 @@ export const experience: ExperienceItem[] = [
     ],
   },
 ];
-
-/** Also co-owns these, stated without detail. */
-export const experienceFootnote =
-  "I also co-own other mission-critical manufacturing applications.";
