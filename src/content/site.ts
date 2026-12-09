@@ -15,8 +15,11 @@ export const site = {
     github: "https://github.com/AkshayPrasad25",
   },
   resume: {
-    /** Served from /public. Replace the file to update the resume. */
-    file: "/resume/akshay-prasad-resume.pdf",
+    /**
+     * Served from /public. Replace the file to update the resume, and bump the
+     * ?v= tag (use the date) so browsers don't keep showing a cached old copy.
+     */
+    file: "/resume/akshay-prasad-resume.pdf?v=2026-12-09",
     downloadName: "Akshay-Prasad-Resume.pdf",
     page: "/resume",
   },
