@@ -1,5 +1,5 @@
 import { Section } from "@/components/ui/section";
-import { experience, experienceFootnote } from "@/content/experience";
+import { experience } from "@/content/experience";
 
 export function Experience() {
   return (
@@ -34,7 +34,6 @@ export function Experience() {
           </article>
         ))}
       </div>
-      <p className="mt-12 max-w-[60ch] text-sm text-muted">{experienceFootnote}</p>
     </Section>
   );
 }
