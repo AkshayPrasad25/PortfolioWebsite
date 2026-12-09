@@ -1,6 +1,8 @@
 /**
- * Intel experience. Public-safe wording only: no internal system names beyond
- * "MES", no architecture detail, no cloud provider. Numbers are Akshay's own.
+ * Intel experience. Generalised at Akshay's request (his senior's advice,
+ * 2026-12-09): no internal system or product names, no architecture or legacy
+ * stack detail, no counts tied to internal systems, no security-posture detail.
+ * Keep it that way unless Akshay clears a specific detail.
  */
 
 export type ExperienceItem = {
@@ -22,30 +24,30 @@ export const experience: ExperienceItem[] = [
     start: "July 2024",
     end: "Present",
     summary:
-      "I build and migrate the applications that factory-floor automation in Intel Foundry runs on, across the backend services, the Angular front end and the Kubernetes clusters underneath.",
+      "I build and modernise the software that factory automation in Intel Foundry depends on, across backend services, web front ends and the cloud platform they run on.",
     groups: [
       {
-        title: "Migration",
+        title: "Modernisation",
         points: [
-          "Moved a legacy .NET WCF/WPF monolith to .NET Core microservices with an Angular UI on Kubernetes, and kept it steady under peak load with HPA, load balancers and resource monitoring.",
-          "Took the switch from the legacy adapter to the new MES adapter to production, configuring 30+ MES API integrations.",
-          "Delivered 10+ REST APIs in the middle-tier migration layer using clean architecture, working directly with cross-functional teams and customers.",
-          "Moved the applications onto new, more secure cloud infrastructure.",
+          "Migrated a business-critical legacy manufacturing application to cloud-native microservices with a modern web front end, and kept it steady under peak production load with autoscaling, load balancing and monitoring.",
+          "Took the cutover to a new manufacturing-systems integration layer to production, configuring dozens of system integrations.",
+          "Designed and delivered a suite of REST APIs for the migration using clean architecture, working directly with cross-functional teams and customers.",
+          "Moved the team’s applications onto a new cloud platform.",
         ],
       },
       {
         title: "Delivery and security",
         points: [
-          "Built CI/CD pipelines with GitHub Actions, Docker and Helm for 10+ microservices, replacing manual release steps.",
-          "Own the team’s HashiCorp Vault integration, which replaced hardcoded credentials across 3 applications.",
-          "Built a GitHub Copilot skill that generates the Helm files and Vault secrets for each new factory scenario.",
+          "Built automated, containerised CI/CD pipelines for the team’s microservices, replacing manual release steps.",
+          "Own the team’s centralised secrets management, rolled out across multiple production applications.",
+          "Built an AI-assisted tool that automates deployment and security configuration for each new factory scenario.",
         ],
       },
       {
         title: "Testing",
         points: [
-          "Built and own the unified TestSuite (multithreaded load, interval and normal modes, with generated reports), now the team’s default testing framework.",
-          "Built a testing adapter that multiple teams now use to cut their testing time.",
+          "Built and own the team’s unified test automation framework (multithreaded load, interval and standard runs, with generated reports), now the team’s default for testing.",
+          "Built a shared testing tool that multiple teams now use to cut their testing time.",
         ],
       },
     ],
@@ -54,4 +56,4 @@ export const experience: ExperienceItem[] = [
 
 /** Also co-owns these, stated without detail. */
 export const experienceFootnote =
-  "I also co-own three other mission-critical foundry applications.";
+  "I also co-own other mission-critical manufacturing applications.";

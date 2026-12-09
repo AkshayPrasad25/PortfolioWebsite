@@ -28,24 +28,24 @@ appears anywhere on the site.
 ## Experience (`src/content/experience.ts`)
 
 Intel Corporation, Intel Foundry. Software Application Developer, July 2024 to
-present. Builds and migrates the applications factory-floor automation runs on.
+present. Builds and modernises the software factory automation depends on.
 
-- Migration: legacy .NET WCF/WPF monolith to .NET Core microservices with an
-  Angular UI on Kubernetes (HPA, load balancers, monitoring); legacy adapter to
-  new MES adapter in production with 30+ MES API integrations; 10+ REST APIs in
-  the middle-tier migration layer; move to new, more secure cloud
-  infrastructure.
-- Delivery and security: CI/CD with GitHub Actions, Docker and Helm for 10+
-  microservices; owns the HashiCorp Vault integration (replaced hardcoded
-  credentials across 3 applications); a GitHub Copilot skill that generates
-  Helm files and Vault secrets per factory scenario.
-- Testing: built and owns the unified TestSuite (team default); a testing
-  adapter used by multiple teams.
-- Also co-owns three other mission-critical foundry applications (backend only,
-  no front ends).
+The section is deliberately generalised (Akshay's senior's advice, 2026-12-09):
+no internal system or product names, no legacy stack or architecture detail,
+no counts tied to internal systems, no security-posture detail. Keep the weight
+of each achievement in generic terms, and add a specific back only when Akshay
+clears it.
 
-Wording is public-safe: no internal system names beyond "MES", no cloud
-provider, no architecture detail.
+- Modernisation: legacy manufacturing application to cloud-native
+  microservices with a modern web front end (autoscaling, load balancing,
+  monitoring); cutover to a new integration layer with dozens of system
+  integrations; a suite of REST APIs; move to a new cloud platform.
+- Delivery and security: containerised CI/CD; owns centralised secrets
+  management; an AI-assisted tool that automates deployment and security
+  configuration per factory scenario.
+- Testing: built and owns the team's unified test automation framework (team
+  default); a shared testing tool used by multiple teams.
+- Also co-owns other mission-critical manufacturing applications.
 
 ## Projects (`src/content/projects.ts`)
 
@@ -72,9 +72,10 @@ screener ("a small experiment", no link).
 ## Recognition (`src/content/recognition.ts`)
 
 - Intel awards (confirmed by Akshay), shown as a group like the hackathons: Fearless
-  Innovation x2 (MES API integrations and OAuth modernisation), Quality x1 (code
-  quality, standards and security to Intel Foundry standards), Results Driven x1
-  (cloud infrastructure migration of an entire application).
+  Innovation x2 (system integrations at scale and authentication
+  modernisation), Quality x1 (code quality, engineering standards and security
+  compliance), Results Driven x1 (migrating an entire application to a new cloud
+  platform).
 - Hackathons: Aventus, DSCE, Jun 2023, grand prize (AutoRasp; 24-hour
   national, 50+ teams). Hack OverFlow, RNSIT, May 2023, 1st place web
   development (Howlr; 20+ teams). Sentinel Hack 4.0, KSIT, May 2023,
