@@ -16,7 +16,7 @@ export function Contact() {
       <p className="mt-5 max-w-[52ch] text-muted">{contact.body}</p>
       <a
         href={`mailto:${site.email}`}
-        className="trace-host mt-8 inline-flex max-w-full items-center gap-3 font-display text-lg text-text sm:text-xl"
+        className="trace-host press-signal mt-8 inline-flex max-w-full items-center gap-3 font-display text-lg text-text sm:text-xl"
       >
         <Mail aria-hidden="true" className="size-5 shrink-0" />
         <span>

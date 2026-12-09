@@ -63,7 +63,7 @@ export function RecordTable({ caption, columns, rows }: RecordTableProps) {
 
       <ul className="mt-4 md:hidden">
         {rows.map((r) => (
-          <li key={r.key} className="border-t border-line py-4 last:border-b">
+          <li key={r.key} className="rule-draw py-4 last:border-b last:border-b-line">
             {r.stacked ?? (
               <dl className="space-y-1">
                 {r.cells.map((cell, i) => (

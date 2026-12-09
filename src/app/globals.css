@@ -71,6 +71,24 @@
     /* Documentation only: the scroll signal sits at 60% of the viewport height (CSS uses 40vh offsets). */
     --trace-head: 60%;
     --container-page: 76rem;
+    /* The spine: --spine-pad is the Container's side padding, --spine-gap the distance from the content edge to the rail. */
+    --spine-pad: 1.5rem;
+    --spine-gap: 13px;
+    --spine-x: calc(var(--spine-pad) - var(--spine-gap));
+  }
+
+  @media (min-width: 40rem) {
+    :root {
+      --spine-pad: 2rem;
+      --spine-gap: 17px;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    :root {
+      --spine-pad: 3rem;
+      --spine-gap: 1.5rem;
+    }
   }
 
   /* Wide screens: the root type and the page column grow together, so everything rem-based scales. */
@@ -286,7 +304,7 @@
   .spine {
     position: absolute;
     inset-block: 0;
-    left: calc(1.5rem - 5px);
+    left: calc(var(--spine-x) - 5px);
     width: 11px;
     overflow: clip;
     view-timeline: --spine block;
@@ -327,6 +345,24 @@
     --spine-end: max(0px, calc(40svh - 6rem));
   }
 
+  /*
+   * Below lg the title stacks above Contact's content, so the terminal node must land below the last link: Contact's
+   * bottom padding is 4rem (6rem from sm) and the node is 12px, so pad by the rest plus a 1.5rem gap. Phones' footer
+   * stacks (about 8.75rem), so less spine-end is needed there for the fill to finish.
+   */
+  @media (max-width: 39.999rem) {
+    .gutter-page {
+      --spine-end: max(0px, calc(40svh - 8rem));
+      padding-bottom: max(0px, calc(var(--spine-end) - 1.75rem));
+    }
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.999rem) {
+    .gutter-page {
+      padding-bottom: max(0px, calc(var(--spine-end) - 3.75rem));
+    }
+  }
+
   @media (min-width: 64rem) {
     .gutter-page {
       padding-bottom: max(0px, calc(var(--spine-end) - 14rem));
@@ -334,9 +370,20 @@
   }
 }
 
+/* Phones and tablets: the signal travels along the header's bottom edge as the home page scrolls (site-header). */
+.header-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
 /* Scroll-driven parts. Browsers without support, and reduced motion, keep the static hairline and nodes. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    .header-progress {
+      animation: header-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
     .spine-fill {
       animation: spine linear both;
       animation-timeline: --spine;
@@ -476,6 +523,15 @@
   20%,
   100% {
     stroke-dashoffset: -1;
+  }
+}
+
+@keyframes header-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -669,6 +725,162 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---- Mobile motion (docs/MOBILE_MOTION_PLAN.md M3-M5) ---- */
+@layer components {
+  /* A hairline row separator. Static: identical to `border-t border-line`. Below lg it can draw in (see below). */
+  .rule-draw {
+    border-top: 1px solid var(--color-line);
+  }
+}
+
+/* M5: phones have no hover; the press states below replace the grey tap flash. */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Press feedback on touch: the trace draws at once, text takes the hover colour. */
+@media (hover: none) {
+  .trace-host:active .trace-line {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-out-quart);
+  }
+
+  .press-signal:active,
+  .project-row:active .project-title {
+    color: var(--color-signal);
+  }
+
+  .press-text:active {
+    color: var(--color-text);
+  }
+
+  /* !important: a press must win over the scroll-scrubbed row state below (animations beat normal declarations). */
+  .project-row:active .project-arrow {
+    transform: translateX(0.25rem) !important;
+    color: var(--color-signal) !important;
+  }
+
+  .project-row:active .trace-line {
+    transform: scaleX(1) !important;
+    opacity: 1 !important;
+  }
+}
+
+/*
+ * Scroll-driven, below lg only. The reading line is the spine's signal: 40vh from the bottom of the viewport.
+ * Unsupported browsers and reduced motion keep the static look (rules fully drawn, bullets muted, rows at rest).
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @media (max-width: 63.999rem) {
+      /* M3: the 1px border stays (box size unchanged) but goes transparent; a ::before draws the line over it. */
+      .rule-draw {
+        position: relative;
+        border-top-color: transparent;
+      }
+
+      .rule-draw::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        inset-inline: 0;
+        height: 1px;
+        background: var(--color-line);
+        transform-origin: left;
+        animation: rule-draw linear both;
+        animation-timeline: view();
+        /* A fixed scroll distance, so short and tall rows draw at the same pace: done by 65% down the screen. */
+        animation-range: cover 5vh cover 35vh;
+        pointer-events: none;
+      }
+
+      /* M4: an Experience bullet lights while it crosses a band of 10vh around the reading line. */
+      .bullet-mark {
+        animation: bullet-read linear both;
+        animation-timeline: view();
+        animation-range: cover 34vh cover 46vh;
+      }
+
+      /* A row's trace sits on the next row's hairline; keep it above that row's drawn ::before line. */
+      .project-row .trace-line {
+        z-index: 1;
+      }
+    }
+
+    /* M4: a project row lights its trace and arrow while it crosses the reading line (touch only). */
+    @media (hover: none) {
+      .project-row {
+        view-timeline: --project-row block;
+      }
+
+      .project-row .trace-line {
+        transform-origin: left;
+        animation: row-trace linear both;
+        animation-timeline: --project-row;
+        animation-range: cover 40vh cover calc(40vh + 220px);
+      }
+
+      .project-row .project-arrow {
+        animation: row-arrow linear both;
+        animation-timeline: --project-row;
+        animation-range: cover 40vh cover calc(40vh + 220px);
+      }
+    }
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bullet-read {
+  0%,
+  100% {
+    border-color: color-mix(in oklab, var(--color-muted) 70%, transparent);
+  }
+  30%,
+  70% {
+    border-color: var(--color-signal);
+  }
+}
+
+@keyframes row-trace {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  35%,
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes row-arrow {
+  0%,
+  100% {
+    transform: none;
+    color: var(--color-muted);
+  }
+  25%,
+  75% {
+    transform: translateX(0.25rem);
+    color: var(--color-signal);
   }
 }
 

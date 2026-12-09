@@ -10,7 +10,7 @@ const base =
 const variants: Record<Variant, string> = {
   primary: "bg-signal px-4 py-2.5 text-ink hover:bg-signal-bright",
   secondary: "border border-line bg-surface px-4 py-2.5 text-text hover:border-muted/60 hover:bg-raised",
-  quiet: "trace-host px-0 py-1 text-muted hover:text-text",
+  quiet: "trace-host press-text px-0 py-1 text-muted hover:text-text",
 };
 
 type Common = { variant?: Variant; children: ReactNode; className?: string };

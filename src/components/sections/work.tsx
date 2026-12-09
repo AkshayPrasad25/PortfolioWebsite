@@ -62,7 +62,7 @@ export function Work() {
             <li>
               <Link
                 href="/work/finpilot"
-                className="trace-host text-sm text-muted transition-colors duration-150 hover:text-text"
+                className="trace-host press-text text-sm text-muted transition-colors duration-150 hover:text-text"
               >
                 and {extra} more
                 <TraceLine track className="[--trace-offset:-0.2rem]" />
@@ -87,20 +87,20 @@ export function Work() {
         {featured.map((p) => (
           <ProjectRow key={p.slug} project={p} />
         ))}
-        <div className="border-t border-line" />
+        <div className="rule-draw" />
       </div>
 
       <div className="mt-10">
         <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-text">Other builds</h3>
         <ul className="mt-3">
-          {otherBuilds.map((b) => (
-            <li key={b.name} className="flex flex-wrap items-baseline gap-x-3 border-t border-line py-3 first:border-t-0">
+          {otherBuilds.map((b, i) => (
+            <li key={b.name} className={`flex flex-wrap items-baseline gap-x-3 py-3 ${i > 0 ? "rule-draw" : ""}`}>
               {b.href ? (
                 <a
                   href={b.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="trace-host inline-flex items-center gap-1 text-text"
+                  className="trace-host press-signal inline-flex items-center gap-1 text-text"
                 >
                   {b.name}
                   <ArrowUpRight aria-hidden="true" className="size-4" />

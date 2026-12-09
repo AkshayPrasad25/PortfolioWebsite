@@ -174,6 +174,13 @@ export function SiteHeader() {
             </button>
           </div>
         </Container>
+        {/* Phones and tablets: reading progress as a 1px signal on the header's bottom edge. Home page only. */}
+        {onHome && !open ? (
+          <span
+            aria-hidden="true"
+            className="header-progress pointer-events-none absolute inset-x-0 -bottom-px h-px bg-[color-mix(in_oklab,var(--color-signal)_55%,var(--color-line))] md:hidden"
+          />
+        ) : null}
       </header>
 
       {/*
