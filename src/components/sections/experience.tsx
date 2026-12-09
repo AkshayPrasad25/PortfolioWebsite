@@ -23,7 +23,7 @@ export function Experience() {
                   <ul className="mt-4 flex flex-col gap-3">
                     {group.points.map((point) => (
                       <li key={point} className="relative max-w-[62ch] pl-6 text-base text-text/90">
-                        <span aria-hidden="true" className="absolute top-[0.6rem] left-0 size-[6px] border border-muted/70" />
+                        <span aria-hidden="true" className="bullet-mark absolute top-[0.6rem] left-0 size-[6px] border border-muted/70" />
                         {point}
                       </li>
                     ))}

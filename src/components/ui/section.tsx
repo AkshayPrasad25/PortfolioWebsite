@@ -13,17 +13,17 @@ type SectionProps = {
 };
 
 const tones = {
-  default: "py-20 sm:py-24",
-  peak: "py-24 sm:py-32 lg:py-40",
+  default: "py-16 sm:py-24",
+  peak: "py-20 sm:py-32 lg:py-40",
   compact: "py-16 sm:py-20",
 } as const;
 
-const nodePosition = "absolute top-[0.7rem] -left-[calc(1.5rem+3.5px)] hidden size-2 lg:block";
+const nodePosition = "absolute top-[0.936rem] -left-[calc(var(--spine-gap)+3.5px)] size-2 lg:top-[0.7rem]";
 
 /**
  * The page's one section layout: title in a left rail, content to the right
  * on wide screens, stacked on narrow ones. A node on the gutter trace marks
- * each section start (desktop only, decorative).
+ * each section start (decorative).
  */
 export function Section({ id, title, lead, children, className = "", tone = "default" }: SectionProps) {
   const headingId = `${id}-heading`;

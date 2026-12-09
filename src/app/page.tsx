@@ -16,9 +16,9 @@ export default function HomePage() {
         {/* The gutter trace: one hairline that every section node sits on, with a scroll-linked signal on top. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-full max-w-(--container-page) -translate-x-1/2 lg:block"
+          className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-(--container-page) -translate-x-1/2"
         >
-          <div className="gutter-trace absolute inset-y-0 left-6 w-px" />
+          <div className="gutter-trace absolute inset-y-0 left-(--spine-x) w-px" />
           <div className="spine" style={{ bottom: "var(--spine-end)" }}>
             <div className="spine-fill">
               <span className="spine-head" />
@@ -26,15 +26,15 @@ export default function HomePage() {
           </div>
           {/* Terminal node: lights when the signal arrives at the end of the board. */}
           <span
-            className="absolute left-[calc(1.5rem+0.5px-6px)] size-3 border border-signal bg-ink"
+            className="absolute left-[calc(var(--spine-x)+0.5px-6px)] size-3 border border-signal bg-ink"
             style={{ bottom: "var(--spine-end)" }}
           />
           <span
-            className="terminal-node-lit absolute left-[calc(1.5rem+0.5px-6px)] size-3 bg-signal"
+            className="terminal-node-lit absolute left-[calc(var(--spine-x)+0.5px-6px)] size-3 bg-signal"
             style={{ bottom: "var(--spine-end)" }}
           />
           <span
-            className="absolute left-[calc(1.5rem+0.5px-3px)] size-1.5 bg-ink"
+            className="absolute left-[calc(var(--spine-x)+0.5px-3px)] size-1.5 bg-ink"
             style={{ bottom: "calc(var(--spine-end) + 3px)" }}
           />
         </div>

@@ -7,7 +7,7 @@ export function Skills() {
     <Section id="skills" title="Skills" tone="compact">
       <dl>
         {skillGroups.map((g) => (
-          <div key={g.domain} className="grid gap-4 border-t border-line py-6 md:grid-cols-3 md:gap-8">
+          <div key={g.domain} className="grid gap-4 rule-draw py-6 md:grid-cols-3 md:gap-8">
             <dt>
               <span className="font-display text-base font-medium text-text">{g.domain}</span>
               {g.note ? <span className="mt-1 block text-sm text-muted">{g.note}</span> : null}
